@@ -37,7 +37,7 @@ def follow():
         return ('<a class="fp ' + cls + '" href="' + href + '" target="_blank" rel="noopener"' + extra + '><i><svg><use href="#' + ic + '"/></svg></i>'
                 "<span><b>" + name + "</b><small>" + sub + "</small></span></a>")
     return ('<section class="ps"><div class="pw"><div class="fcta"><div class="fcta-l"><img class="fcta-logo" src="/assets/logo-128.webp" alt="" width="64" height="64" loading="lazy">'
-            '<div><span class="ph-live"><i></i>New story every evening, 7 PM IST</span>'
+            '<div><span class="ph-live"><i></i>Veergatha 9 AM IST, new Short 7 PM IST, every day</span>'
             "<h2>Never miss a story</h2><p>On YouTube, Instagram and Facebook. Free to watch, no sign-up.</p></div></div>"
             '<div class="fcta-a">' + plat("fp-yt", "i-yt", "YouTube", "Subscribe", YT + "?sub_confirmation=1")
             + plat("fp-ig", "i-ig", "Instagram", "Follow", IG) + plat("fp-fb", "i-fb", "Facebook", "Follow", FB) + "</div></div></div></section>")
@@ -105,7 +105,7 @@ SHORTS_JS = """
 
 def shorts_page(shorts, show, index):
     top = sorted(shorts, key=lambda v: -v.get("views", 0))[:10]
-    body = banner("Shorts", "Shorts", "One story in a minute", "Every Gyaanoxa Short in one place. A new one goes live every evening at 7 PM IST on YouTube, Instagram and Facebook.",
+    body = banner("Shorts", "Shorts", "One story in a minute", "Every Gyaanoxa Short in one place. A new one goes live every evening at 7 PM IST, and the Veergatha parts every morning at 9 AM IST, on YouTube, Instagram and Facebook.",
                   [("zap", str(len(shorts)), "Shorts so far"), ("clock", "7 PM", "New Short, IST"), ("film", "1 min", "One story each")])
     body += section("Popular", "Most watched", "", '<div class="g5">' + "".join(video_card(v, show) for v in top) + "</div>", ("On YouTube", YT + "/shorts"), sid="popular")
     smap = {a["short"]: a["series"] for a in blog.load_all().values() if a.get("short") and a.get("series")}
@@ -129,7 +129,7 @@ def shorts_page(shorts, show, index):
     body += follow()
     ld = {"@context": "https://schema.org", "@graph": [crumbs_ld("Shorts", "/shorts/")]}
     return page("1 मिनट की इतिहास कहानियाँ | Indian History Shorts in Hindi",
-                "Every Gyaanoxa Short: one-minute true stories from Indian history and festivals in Hindi, new every evening at 7 PM IST.",
+                "Every Gyaanoxa Short: one-minute true stories from Indian history and festivals in Hindi, new every evening at 7 PM IST, with Veergatha every morning at 9 AM IST.",
                 "/shorts/", OG, wrap(body), ld, index, SHORTS_JS)
 
 
@@ -160,14 +160,14 @@ def series_hub(index, all_series):
                   [("layers", str(len(all_series)), "Story series"), ("zap", str(sum(len(s["parts"]) for s in all_series)), "Short parts"),
                    ("help", str(sum(1 for s in all_series if s.get("quiz"))), "Quizzes to play")])
     body += section("Series", "Every series has its own page", "One short part every evening, then the whole story as one video.",
-                    '<div class="sxg">' + "".join(series_row(d) for d in all_series) + "</div>", sid="series")
+                    '<div class="sxg">' + __import__("veergatha").series_row() + "".join(series_row(d) for d in all_series) + "</div>", sid="series")
     qs = [d for d in all_series if d.get("quiz")]
     if qs:
         body += section("Quizzes", "Test what you remember", "Five questions after every series. Pick one to play.",
                         '<div class="ixg ixg-keep">' + "".join(icard("help", d["title_hi"], f'{len(d["quiz"])} questions, {d["title_en"]}', series_url(d["slug"]) + "#quiz") for d in qs) + "</div>",
                         alt=True, sid="quizzes")
     extra = icard("clock", "History timeline", "All stories on one timeline.", "/timeline/")
-    body += section("More", "Also on Gyaanoxa", "", '<div class="ixg ixg-3">' + extra + icard("book", "Articles", "The long version of every story.", "/blog/")
+    body += section("More", "Also on Gyaanoxa", "", '<div class="ixg ixg-4">' + icard("flame", "Veergatha", "India's heroes, a new part every morning at 9 AM IST.", "/veergatha/") + extra + icard("book", "Articles", "The long version of every story.", "/blog/")
                     + icard("calendar", "Coming next", "What goes live next, with dates.", "/coming-next/#schedule") + "</div>", sid="more")
     body += follow()
     ld = {"@context": "https://schema.org", "@graph": [crumbs_ld("Series", "/series/"),
@@ -197,9 +197,9 @@ CN_JS = """
 
 def next_page(cards, index):
     body = banner("Coming next", "Coming next", "What is coming next",
-                  "What goes live next on YouTube, Instagram and Facebook. Shorts at 7 PM IST, full videos at 6 PM, festival stories at 1 PM a day before the festival.",
-                  [("zap", "7 PM", "Shorts, IST"), ("film", "6 PM", "Full videos, IST"), ("flame", "1 PM", "Festival stories")])
-    rows = [("zap", "Shorts", "Every evening", "7 PM IST"), ("film", "Full videos", "Every week", "6 PM IST"), ("flame", "Festival stories", "A day before", "1 PM IST")]
+                  "What goes live next on YouTube, Instagram and Facebook. Veergatha at 9 AM IST, Shorts at 7 PM, full videos at 6 PM, festival stories at 1 PM a day before the festival.",
+                  [("flame", "9 AM", "Veergatha, IST"), ("zap", "7 PM", "Shorts, IST"), ("film", "6 PM", "Full videos, IST"), ("flame", "1 PM", "Festival stories")])
+    rows = [("flame", "Veergatha", "Every morning", "9 AM IST"), ("zap", "Shorts", "Every evening", "7 PM IST"), ("film", "Full videos", "Every week", "6 PM IST"), ("flame", "Festival stories", "A day before", "1 PM IST")]
     side = ('<aside class="cn-side"><div class="cn-next" id="cn-next"><span class="ph-live"><i></i>Next release in</span><b id="cn-time">...</b><small id="cn-title"></small></div>'
             '<div class="cn-plan"><p class="vside-h">' + icon("clock") + " The weekly rhythm</p>"
             + "".join('<div class="cn-row"><i class="vs-i">' + icon(ic) + "</i><span><b>" + t1 + "</b><small>" + t2 + "</small></span><em>" + t3 + "</em></div>" for ic, t1, t2, t3 in rows)
@@ -218,8 +218,10 @@ def next_page(cards, index):
 FAQ = [
     ("What is Gyaanoxa?", "Gyaanoxa (ज्ञानोक्सा) is a Hindi history channel. It tells the parts of Indian history that school "
      "books often skip: kings and wars, the old stories behind festivals, scientists and a few mysteries."),
-    ("When do new stories come out?", "A new Short goes live every evening at 7 PM IST. A big story first comes out part by part "
+    ("When do new stories come out?", "Veergatha, our series on India's heroes, comes out every morning at 9 AM IST. A new Short goes live every evening at 7 PM IST. A big story first comes out part by part "
      "as Shorts, and the full video follows at 6 PM after the last part. Festival stories come out at 1 PM a day before the festival."),
+    ("What is Veergatha?", "Veergatha (वीरगाथा) is Gyaanoxa's morning series on India's heroes. Each hero's story comes out as four short parts, one every morning at 9 AM IST. "
+     "The first hero is Maharana Pratap. There is a Veergatha page with the timeline of every part, and a full article for each hero."),
     ("Where does the information come from?", "From history books, inscriptions and encyclopaedias, mostly Wikipedia and the "
      "sources it cites. Every video description names its source. Legends are told as legends, for example \"the old books say\"."),
     ("Whose pictures are in the videos?", "Old paintings and photos come from places like Wikimedia Commons, and each artist and "
@@ -237,7 +239,7 @@ STEPS = [
     ("book", "2. Read the sources", "History books, inscriptions and encyclopaedias. Every story is told as one clear account."),
     ("scroll", "3. Write in simple Hindi", "One clear story for a one minute Short, and a longer version for the full video and the article."),
     ("shield", "4. Pictures with credit", "Old paintings and photos are credited by name and licence. Drawn scenes only explain what words cannot."),
-    ("play", "5. Publish everywhere", "YouTube, Instagram and Facebook at 7 PM IST, then the long article goes up on this website."),
+    ("play", "5. Publish everywhere", "YouTube, Instagram and Facebook: Veergatha parts at 9 AM IST, other Shorts at 7 PM IST, then the long article goes up on this website."),
     ("mail", "6. Listen and fix", "Comments and emails decide the next topics, and every correction with a source is applied."),
 ]
 
@@ -249,7 +251,7 @@ def about_page(index, n_videos, n_series, n_articles):
     faq = "".join('<details class="faq-q"><summary>' + e(q) + "</summary><p>" + e(a) + "</p></details>" for q, a in FAQ)
     body = banner("About", "About", "About Gyaanoxa",
                   "A Hindi channel about the parts of Indian history that textbooks skip: kings and wars, festivals, scientists and a few old mysteries. Told in the Hindi we speak at home, with the sources named.",
-                  [("film", str(n_videos), "Videos & Shorts"), ("layers", str(n_series), "Story series"), ("book", str(n_articles), "Stories to read"), ("clock", "7 PM", "New Short, IST")],
+                  [("film", str(n_videos), "Videos & Shorts"), ("layers", str(n_series), "Story series"), ("book", str(n_articles), "Stories to read"), ("flame", "9 AM", "Veergatha, IST"), ("clock", "7 PM", "New Short, IST")],
                   art='<img class="pb-logo" src="/assets/stacked.webp" alt="Gyaanoxa, भारत के अनसुने सच" width="600" height="520">')
     promise = ["Facts from named sources, and legends clearly marked as legends", "One clear story, told in simple Hindi",
                "No misleading titles: the title says what the video shows", "A new Short every evening and a full video after every series",
@@ -262,7 +264,7 @@ def about_page(index, n_videos, n_series, n_articles):
              + "".join("<li>" + icon("check") + "<span>" + x + "</span></li>" for x in promise) + "</ul></div></div></div></section>")
     body += section("How we work", "How a story is made", "Six steps, from a viewer's question to a fixed correction.", '<div class="g3 stg">' + steps + "</div>", alt=True, sid="how")
     chips = "".join('<a href="/search/?q=' + e(x.replace(" ", "+")) + '">' + e(x) + "</a>" for x in TOPICS)
-    body += section("Topics", "What we cover", "Ancient India, festivals, mysteries and modern India. Tap a name to see every story about it.",
+    body += section("Topics", "What we cover", "Ancient India, the heroes of Veergatha, festivals, mysteries and modern India. Tap a name to see every story about it.",
                     '<div class="chips">' + chips + '</div><p class="ab-more"><a class="sh-a" href="/timeline/">See every story on the timeline ' + icon("arrow") + "</a></p>", sid="topics")
     body += section("Where to find us", "Where to watch", "", '<div class="ixg ixg-4">' + icard("play", "YouTube", "@Gyaanoxa, Shorts and full videos.", YT) + icard("zap", "Instagram", "@gyaanoxa, Reels every evening.", IG)
                     + icard("users", "Facebook", "facebook.com/gyaanoxa, Reels and posters.", FB) + icard("book", "Blog", "The long version of every story.", "/blog/") + "</div>", alt=True, sid="watch")

@@ -229,6 +229,9 @@ def article_page(a, arts, public, series, index):
     if s:
         crumbs += f' › <a href="{series_url(s["slug"])}">{e(s["title_en"])}</a>'
         badge = f"Part {a['part']} of {a['of']}" if a.get("part") else "Full story"
+    elif a.get("veergatha"):                 # a Veergatha hero story: crumb and chip lead back to the Veergatha page
+        crumbs += ' › <a href="/veergatha/">Veergatha</a>'
+        badge = "Veergatha · every morning 9 AM IST"
     link = autolinker(arts, slug)
     intro_html = link(e(a.get("intro", "")))
     secs = "".join(f'<h2 id="s{i}">{e(x["h2"])}<a class="h-a" href="#s{i}" aria-label="Link to this section">#</a></h2>' + "".join(f"<p>{link(e(p))}</p>" for p in x["paras"])
@@ -265,6 +268,9 @@ def article_page(a, arts, public, series, index):
             if next_k in arts:
                 pn += f'<a class="pn next" href="{art_url(next_k)}"><small>Next part →</small><b>{e(head_title(arts[next_k]["title"]))}</b></a>'
             pnav = f'<div class="prevnext">{pn}</div>' if pn else ""
+    if a.get("veergatha"):
+        import veergatha
+        nav = veergatha.side_box(a)
     if not related:
         others = [x for x in arts.values() if x["slug"] != slug and (x.get("part") or 0) == 0]
         related = sorted(others, key=lambda x: (x.get("series") == a.get("series"), x["slug"]), reverse=True)[:4]
@@ -279,6 +285,12 @@ def article_page(a, arts, public, series, index):
     src = a.get("source") or {}
     mins = max(2, round(words(a) / 180))
     tags = "".join(f'<span class="tag-chip">#{e(k)}</span>' for k in a.get("keywords", []))
+    if a.get("veergatha"):                   # written for the Veergatha series, not from an encyclopaedia article
+        src_html = ('<p class="src">Source: the Gyaanoxa <a href="/veergatha/">Veergatha</a> script for this hero. The dates, numbers and scenes follow '
+                    'the traditional accounts of Mewar history that the four Shorts tell.</p>')
+    else:
+        src_html = (f'<p class="src">Source: <a href="{e(src.get("url", ""))}" target="_blank" rel="noopener">{e(src.get("title", ""))}</a> '
+                    '(Wikipedia) and the books it cites.</p>')
     en = a["title"].split(" | ")[1] if " | " in a["title"] else ""
     import urllib.parse as _up
     from portal import icon as _icon
@@ -340,7 +352,7 @@ def article_page(a, arts, public, series, index):
         {f'<div class="kd"><h2>Key dates</h2><ol class="vt">{dates}</ol></div>' if dates else ''}
         {f'<h2>Questions people ask</h2><div class="faq">{faq}</div>' if faq else ''}
         <div class="takeaway"><b>In short</b><p>{e(a.get("takeaway", ""))}</p></div>
-        <p class="src">Source: <a href="{e(src.get("url", ""))}" target="_blank" rel="noopener">{e(src.get("title", ""))}</a> (Wikipedia) and the books it cites.</p>
+        {src_html}
         {f'<div class="tags"><span>Tags</span>{tags}</div>' if tags else ''}
         <div class="actions">{yt}<a class="btn ghost" href="/blog/">All articles</a></div>
         {pnav}
@@ -438,7 +450,12 @@ def index_page(arts, public, series, index):
         jump.append('<a href="#' + e(sl) + '">' + e(s["title_hi"].split(":")[0]) + "</a>")
         sections += inner.section("Series · " + str(len(s["parts"])) + " parts", s["title_hi"], "The full story and every part, in order.", '<div class="g4">' + "".join(article_card(a, public) for a in cards) + "</div>",
                                   ("Series page and quiz", series_url(sl)), alt=n % 2 == 1).replace('<section class="ps', '<section id="' + e(sl) + '" class="ps', 1)
-    singles = sorted((a for a in arts.values() if not a.get("series")), key=lambda a: story_date(a, public), reverse=True)
+    import veergatha                       # the Veergatha block comes first, so a visitor from the blog finds it at once
+    vg_sec, vg_jump = veergatha.blog_section(arts, public)
+    if vg_sec:
+        sections = vg_sec + sections
+        jump.insert(0, vg_jump)
+    singles = sorted((a for a in arts.values() if not a.get("series") and not a.get("veergatha")), key=lambda a: story_date(a, public), reverse=True)
     if singles:
         sections += inner.section("Stories", "Single stories", "", '<div class="g4">' + "".join(article_card(a, public) for a in singles) + "</div>",
                                   alt=bool(sections.count("<section") % 2)).replace('<section class="ps', '<section id="stories" class="ps', 1)
@@ -447,7 +464,7 @@ def index_page(arts, public, series, index):
     search = ('<form class="bsearch" action="/search/" method="get" role="search">' + icon("search") + '<input type="search" name="q" placeholder="Search any story, king or festival" aria-label="Search stories">'
               '<button class="btn" type="submit">Search</button></form>')
     body = inner.banner("Blog", "Blog", "The Gyaanoxa Blog",
-                        "The long version of every video: the same facts and sources, with dates, the people in the story and the questions readers ask. Series articles are grouped part by part.",
+                        "The long version of every video: the same facts and sources, with dates, the people in the story and the questions readers ask. Series articles are grouped part by part, and Veergatha, our morning series on India's heroes, has its own section.",
                         [("book", str(len(arts)), "Articles"), ("layers", str(len(series)), "Series"), ("clock", str(total), "Minutes of reading")], extra=search)
     if singles:
         jump.append('<a href="#stories">Single stories</a>')

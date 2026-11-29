@@ -1,0 +1,100 @@
+{
+ "_help": "Veergatha: the daily-morning series about India's heroes. time is shown everywhere on the site. Each hero has parts with an 'at' time; add a YouTube Short id in 'short' after the upload and the part turns into a Watch button. status: live (parts are coming out or are out), soon (announced, not started).",
+ "title_hi": "वीरगाथा",
+ "title_en": "Veergatha",
+ "time_label": "9 AM IST",
+ "time_hour": 9,
+ "tagline": "India's heroes, one story every morning at 9 AM IST",
+ "lead": "Veergatha is Gyaanoxa's morning series on India's heroes. Each hero's story comes out as four short parts, one every morning at 9 AM IST, on YouTube, Instagram and Facebook. The first hero is Maharana Pratap.",
+ "heroes": [
+  {
+   "slug": "maharana-pratap",
+   "name_hi": "महाराणा प्रताप",
+   "name_en": "Maharana Pratap",
+   "status": "live",
+   "article": "maharana-pratap-veergatha",
+   "image": "/assets/veergatha-art.webp",
+   "wide": "/assets/veergatha-wide.webp",
+   "summary": "The king of Mewar who gave up the gold plate and the palace bed for the freedom of his land: the oath, Haldighati, Chetak, the Aravali years and the victory at Diver.",
+   "parts": [
+    {
+     "n": 1,
+     "at": "2026-11-29T09:00:00+05:30",
+     "title_hi": "सोने की थाली छोड़ ज़मीन पर क्यों सोए?",
+     "topic": "The coronation and the oath",
+     "when": "1572",
+     "short": ""
+    },
+    {
+     "n": 2,
+     "at": "2026-11-30T09:00:00+05:30",
+     "title_hi": "81 किलो का भाला और बहलोल खान के दो टुकड़े",
+     "topic": "Haldighati and Chetak",
+     "when": "18 June 1576",
+     "short": ""
+    },
+    {
+     "n": 3,
+     "at": "2026-12-01T09:00:00+05:30",
+     "title_hi": "जब शहज़ादे के हाथ से जंगली बिलाव ने रोटी छीन ली",
+     "topic": "The Aravali years and Bhamashah",
+     "when": "After Haldighati",
+     "short": ""
+    },
+    {
+     "n": 4,
+     "at": "2026-12-02T09:00:00+05:30",
+     "title_hi": "जब एक भाले ने मुग़ल सेनापति को ज़मीन में गाड़ दिया",
+     "topic": "The Battle of Diver",
+     "when": "1582",
+     "short": ""
+    }
+   ],
+   "story": [
+    {
+     "when": "1572",
+     "title": "The coronation",
+     "text": "Great kingdoms were bowing to the Mughal court. In Mewar, Maharana Pratap was crowned at 32 and chose the hard road of freedom over a treaty.",
+     "part": 1
+    },
+    {
+     "when": "1572",
+     "title": "The oath",
+     "text": "He swore to eat from no gold plate and to sleep on the ground on a bed of grass until Mewar was free. Akbar sent four envoys and got one answer.",
+     "part": 1
+    },
+    {
+     "when": "18 June 1576",
+     "title": "Haldighati",
+     "text": "The Mughal army of 80,000 met Maharana Pratap, spear in hand, in the narrow pass of Haldighati.",
+     "part": 2
+    },
+    {
+     "when": "18 June 1576",
+     "title": "Chetak",
+     "text": "Wounded, Chetak leapt a 26 foot ravine with his king on his back and died in his lap on the far bank.",
+     "part": 2
+    },
+    {
+     "when": "After Haldighati",
+     "title": "The Aravali years",
+     "text": "Hunger in the caves and forests, grass bread for the children, and not one step back from Mewar's pride.",
+     "part": 3
+    },
+    {
+     "when": "After Haldighati",
+     "title": "Bhamashah's gift",
+     "text": "Bhamashah laid his family's whole wealth at Maharana Pratap's feet. With the Bhil warriors, a new army of 25,000 stood up.",
+     "part": 3
+    },
+    {
+     "when": "1582",
+     "title": "Diver",
+     "text": "On Vijayadashami, Maharana Pratap and Kunwar Amar Singh struck from two sides. 36 Mughal posts fell and Mewar was free again.",
+     "part": 4
+    }
+   ]
+  }
+ ],
+ "next_hero": "The next hero will be announced here and on the channel."
+}

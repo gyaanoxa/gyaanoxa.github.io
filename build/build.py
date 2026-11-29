@@ -395,7 +395,8 @@ def quiz_cards():
 def nav_series():
     """The Series dropdown in the header: one entry per series."""
     order = {"dharti": 0, "bindusara": 1, "ajatashatru": 2, "ashoka": 3, "diwali": 4}
-    out = []
+    import veergatha
+    out = [f'<a href="/veergatha/"><b>{e(veergatha.load()["title_hi"])}: {e(veergatha.first_hero()["name_hi"])}</b><small>Veergatha, every morning {e(veergatha.label())}</small></a>']
     for f in sorted((ROOT / "data" / "series").glob("*.json"), key=lambda p: order.get(p.stem, 9)):
         d = json.loads(f.read_text(encoding="utf-8"))
         out.append(f'<a href="{series_url(d["slug"])}"><b>{e(d["title_hi"])}</b><small>{e(d["title_en"])}</small></a>')
@@ -479,7 +480,8 @@ def main():
     import portal                                 # preview of the new home page (not linked, noindex)
     portal.build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article)
     import search                                 # search.json + /search/
-    urls = (["/"] + hub_urls + pages.build(public) + blog.build(public) + search.build(public)
+    import veergatha                              # /veergatha/ (daily 9 AM IST series) + its hero article is in blog.build
+    urls = (["/"] + hub_urls + veergatha.build(public) + pages.build(public) + blog.build(public) + search.build(public)
             + ["/privacy.html", "/terms.html"])
     vids = page_videos(public)
     lm = lastmods(allv, today)

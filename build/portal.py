@@ -85,7 +85,7 @@ def video_card(v, show):
 
 def article_card(a, public):
     src, _ = blog.thumb(a, public)
-    kind = "Full story" if not a.get("part") else "Part " + str(a["part"])
+    kind = "Veergatha" if a.get("veergatha") else "Full story" if not a.get("part") else "Part " + str(a["part"])
     mins = max(1, round(blog.words(a) / 180))
     desc = a.get("description", "")
     return ('<a class="ac" href="' + art_url(a["slug"]) + '"><span class="ac-im"><img loading="lazy" decoding="async" ' + srcset(src, 360, "(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 290px", (480, 640)) + ' alt="" width="640" height="360">'
@@ -190,7 +190,7 @@ HN_JS = """
 CHAKRA = '<svg class="ph-chakra" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="41"/><circle cx="50" cy="50" r="11"/><line x1="63.00" y1="50.00" x2="91.00" y2="50.00"/><line x1="62.56" y1="53.36" x2="89.60" y2="60.61"/><line x1="61.26" y1="56.50" x2="85.51" y2="70.50"/><line x1="59.19" y1="59.19" x2="78.99" y2="78.99"/><line x1="56.50" y1="61.26" x2="70.50" y2="85.51"/><line x1="53.36" y1="62.56" x2="60.61" y2="89.60"/><line x1="50.00" y1="63.00" x2="50.00" y2="91.00"/><line x1="46.64" y1="62.56" x2="39.39" y2="89.60"/><line x1="43.50" y1="61.26" x2="29.50" y2="85.51"/><line x1="40.81" y1="59.19" x2="21.01" y2="78.99"/><line x1="38.74" y1="56.50" x2="14.49" y2="70.50"/><line x1="37.44" y1="53.36" x2="10.40" y2="60.61"/><line x1="37.00" y1="50.00" x2="9.00" y2="50.00"/><line x1="37.44" y1="46.64" x2="10.40" y2="39.39"/><line x1="38.74" y1="43.50" x2="14.49" y2="29.50"/><line x1="40.81" y1="40.81" x2="21.01" y2="21.01"/><line x1="43.50" y1="38.74" x2="29.50" y2="14.49"/><line x1="46.64" y1="37.44" x2="39.39" y2="10.40"/><line x1="50.00" y1="37.00" x2="50.00" y2="9.00"/><line x1="53.36" y1="37.44" x2="60.61" y2="10.40"/><line x1="56.50" y1="38.74" x2="70.50" y2="14.49"/><line x1="59.19" y1="40.81" x2="78.99" y2="21.01"/><line x1="61.26" y1="43.50" x2="85.51" y2="29.50"/><line x1="62.56" y1="46.64" x2="89.60" y2="39.39"/></svg>'
 
 
-TOPICS = ["Ashoka", "Kalinga War", "Mauryan Empire", "Chanakya", "Bindusara", "Ajatashatru", "Chandragupta Maurya", "Birsa Munda", "Guru Nanak",
+TOPICS = ["Maharana Pratap", "Veergatha", "Haldighati", "Chetak", "Bhamashah", "Battle of Diver", "Ashoka", "Kalinga War", "Mauryan Empire", "Chanakya", "Bindusara", "Ajatashatru", "Chandragupta Maurya", "Birsa Munda", "Guru Nanak",
           "Guru Tegh Bahadur", "Rani Lakshmibai", "Rajendra Prasad", "Sardar Patel", "Homi Bhabha", "Koh-i-Noor", "Diwali", "Chhath Puja",
           "Dussehra", "26/11 Mumbai attacks", "Padmanabhaswamy"]
 
@@ -235,7 +235,7 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
                  e(re.sub(r"\s*#\w+", "", u.get("title", ""))) + "</b><small>" + e(u.get("label", "")) + '</small></div><span class="hn-t">' + (tm + " IST" if tm else "") + "</span></a>")
     if rows:
         panel += '<div class="hp hp-next"><p class="hp-h">' + icon("calendar") + 'Coming next<span class="hp-in" id="hp-in" hidden></span><a href="/coming-next/#schedule">Full schedule</a></p>' + rows + "</div>"
-    qk = [("/shorts/", "zap", "Shorts"), ("/series/", "layers", "Series"), ("/timeline/", "clock", "Timeline"), ("/series/#quizzes", "help", "Quiz")]
+    qk = [("/veergatha/", "flame", "Veergatha"), ("/shorts/", "zap", "Shorts"), ("/series/", "layers", "Series"), ("/series/#quizzes", "help", "Quiz")]
     panel += ('<div class="hp hp-q"><p class="hp-h">' + icon("compass") + 'Quick links</p><div class="hq">' +
               "".join('<a href="' + h + '"><i class="hq-i">' + icon(ic) + "</i><b>" + t + "</b></a>" for h, ic, t in qk) + "</div></div>")
     follow = ('<div class="ph-follow"><span>' + icon("spark") + " Follow Gyaanoxa</span>"
@@ -243,17 +243,20 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
               '<a class="hf hf-ig" href="https://www.instagram.com/gyaanoxa" target="_blank" rel="noopener" aria-label="Instagram">' + icon("instagram") + "</a>"
               '<a class="hf hf-fb" href="https://www.facebook.com/gyaanoxa" target="_blank" rel="noopener" aria-label="Facebook">' + icon("facebook") + "</a></div>")
     hero = ('<section class="ph"><div class="pw ph-grid">' + CHAKRA + '<div class="ph-l"><div class="ph-tags"><span class="k-chip">' + icon("spark") + ' Welcome to Gyaanoxa</span>'
-            '<span class="ph-live"><i></i>New Short every evening, 7 PM IST</span></div>'
+            '<span class="ph-live"><i></i>Veergatha every morning, 9 AM IST</span><span class="ph-live"><i></i>New Short every evening, 7 PM IST</span></div>'
             "<h1>भारत के <span>अनसुने सच</span></h1>"
             '<p class="ph-sub">Untold truths of Indian history</p>'
             '<p class="ph-lead">True stories from Indian history that most of us never heard in school. Kings, wars, festivals and old mysteries, told as one clear story in simple Hindi.</p>'
             '<form class="bsearch ph-search" action="/search/" method="get" role="search">' + icon("search") + '<input type="search" name="q" placeholder="Search any story, king or festival" aria-label="Search stories">'
             '<button class="btn" type="submit">Search</button></form>'
-            '<div class="ph-topics"><span>Popular</span>' + "".join('<a href="/search/?q=' + e(x.replace(" ", "+")) + '">' + e(x) + "</a>" for x in ("Ashoka", "Birsa Munda", "Chanakya", "Kalinga War", "26/11 Mumbai attacks", "Diwali")) + "</div>"
+            '<div class="ph-topics"><span>Popular</span>' + "".join('<a href="/search/?q=' + e(x.replace(" ", "+")) + '">' + e(x) + "</a>" for x in ("Maharana Pratap", "Ashoka", "Birsa Munda", "Chanakya", "Kalinga War", "26/11 Mumbai attacks", "Diwali")) + "</div>"
             '<div class="ph-cta"><a class="btn" href="https://www.youtube.com/@Gyaanoxa?sub_confirmation=1" target="_blank" rel="noopener">' + icon("play") + ' Subscribe on YouTube</a>'
             '<a class="btn ghost" href="/blog/">Explore the stories</a></div>'
             + cb + follow + '</div>'
             '<aside class="ph-r">' + panel + "</aside></div></section>")
+
+    import veergatha                                 # the Veergatha block (daily 9 AM IST) right under the welcome
+    vg = veergatha.strip()
 
     # ---- three feature cards ----
     tri = [("/about/#story", "users", "About us", "Who we are", "A Hindi channel about the parts of Indian history that textbooks skip: kings and wars, festivals, scientists and a few old mysteries.", ["Simple Hindi", "Sources named"]),
@@ -274,7 +277,7 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
         icard("clock", "Timeline", "Indian history in order, moment by moment.", "/timeline/"),
         icard("help", "Quizzes", "Five questions after every series.", "/series/#quizzes", str(n_quiz) + " questions"),
         icard("calendar", "Coming next", "What goes live next, with dates.", "/coming-next/#schedule"),
-        icard("search", "Search", "Find any story, Short or video.", "/search/"),
+        icard("flame", "Veergatha", "A hero's story every morning at 9 AM IST.", "/veergatha/", "9 AM IST"),
         icard("users", "About", "Who makes Gyaanoxa and how.", "/about/"),
         icard("mail", "Suggest a story", "Send a topic or report a mistake.", "/contact/#write"),
     ])
@@ -312,7 +315,8 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
            '<div class="why-g">' + "".join('<div class="wy"><i class="wy-i">' + icon(ic) + "</i><b>" + t + "</b><p>" + x + "</p></div>" for ic, t, x in wy) + "</div>"
            '<div class="why-a"><a class="btn" href="/about/#story">Discover more ' + icon("arrow") + '</a><a class="btn ghost" href="https://www.youtube.com/@Gyaanoxa?sub_confirmation=1" target="_blank" rel="noopener">' + icon("play") + ' Subscribe</a>'
            '<span class="why-tr">' + icon("check") + " Free to watch, no sign-up</span></div></div></div></div></section>")
-    plans = [("zap", "Shorts", "Every evening", "7 PM IST", ["A one-minute story", "On YouTube, Instagram and Facebook", "Hindi voice with captions on screen", "A long article for every Short"], "Watch Shorts", "/shorts/#all-shorts", True, "One story, one minute, every single evening."),
+    plans = [("flame", "Veergatha", "Every morning", "9 AM IST", ["A hero's story in four parts", "Maharana Pratap is the first hero", "On YouTube, Instagram and Facebook", "A long article for every hero"], "Open Veergatha", "/veergatha/", False, "A hero's story, every single morning."),
+             ("zap", "Shorts", "Every evening", "7 PM IST", ["A one-minute story", "On YouTube, Instagram and Facebook", "Hindi voice with captions on screen", "A long article for every Short"], "Watch Shorts", "/shorts/#all-shorts", True, "One story, one minute, every single evening."),
              ("film", "Full videos", "Every week", "6 PM IST", ["A full documentary, one sitting", "Chapters, an article and a quiz", "The finale of every story series"], "Watch documentaries", "/videos/#more-docs", False, "The whole story in one sitting, with chapters."),
              ("flame", "Festival stories", "A day before", "1 PM IST", ["Diwali, Chhath, Dussehra and more", "Told as one clear story", "Planned dates, they may change"], "See what is next", "/coming-next/#schedule", False, "A special story the day before the festival.")]
     def dial(tm):
@@ -326,7 +330,7 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
                  + '<a class="btn' + ("" if hot else " ghost") + '" href="' + href + '">' + e(cta) + " " + icon("arrow") + "</a></article>"
                  for ic, t, when, tm, items, cta, href, hot, blurb in plans)
     sched = ('<section id="schedule" class="ps"><div class="pw"><div class="sh"><span class="k-chip">Schedule</span><h2>When new stories go live</h2>'
-             "<p>A steady rhythm, so you always know when the next story is coming.</p></div><div class=\"skg\">" + pc + "</div>"
+             "<p>A steady rhythm, so you always know when the next story is coming.</p></div><div class=\"skg skg-4\">" + pc + "</div>"
              '<p class="note">Times are India time (IST). Festival and special-day dates are planned and may change.</p></div></section>')
 
     # ---- latest articles ----
@@ -348,10 +352,10 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
                '<div class="ct-r"><span class="ix-i">' + icon("mail") + "</span><h3>Write to us</h3><p>gyaanoxa@gmail.com</p>"
                '<a class="btn" href="mailto:gyaanoxa@gmail.com?subject=Story%20suggestion">Send an email ' + icon("arrow") + '</a><a class="btn ghost" href="/contact/#write">Contact page</a></div></div></div></section>')
 
-    body = '<div class="portal">' + hero + trio + explore + nextsec + vids + shs + ser + why + sched + art + topics + contact + "</div>"
+    body = '<div class="portal">' + hero + vg + trio + explore + nextsec + vids + shs + ser + why + sched + art + topics + contact + "</div>"
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', index, re.S)
     ld = json.loads(m.group(1)) if m else {"@context": "https://schema.org", "@type": "WebSite", "name": "Gyaanoxa", "url": SITE + "/"}
     (ROOT / "index.html").write_text(page("Indian History in Hindi: भारत के अनसुने सच | Gyaanoxa",
-                                         "Indian history in simple Hindi: emperors, wars and untold stories, with a new Short every day at 7 PM IST on YouTube, Instagram and Facebook.",
+                                         "Indian history in simple Hindi: emperors, wars and untold stories. Veergatha every morning at 9 AM IST, a new Short every evening at 7 PM IST, on YouTube, Instagram and Facebook.",
                                          "/", SITE + "/assets/og.jpg", body, ld, index, COUNT_JS + NEXT_JS + HN_JS), encoding="utf-8", newline=chr(10))
     return []
