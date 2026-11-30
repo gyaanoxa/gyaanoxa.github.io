@@ -395,8 +395,7 @@ def quiz_cards():
 def nav_series():
     """The Series dropdown in the header: one entry per series."""
     order = {"dharti": 0, "bindusara": 1, "ajatashatru": 2, "ashoka": 3, "diwali": 4}
-    import veergatha
-    out = [f'<a href="/veergatha/"><b>{e(veergatha.load()["title_hi"])}: {e(veergatha.first_hero()["name_hi"])}</b><small>Veergatha, every morning {e(veergatha.label())}</small></a>']
+    out = []
     for f in sorted((ROOT / "data" / "series").glob("*.json"), key=lambda p: order.get(p.stem, 9)):
         d = json.loads(f.read_text(encoding="utf-8"))
         out.append(f'<a href="{series_url(d["slug"])}"><b>{e(d["title_hi"])}</b><small>{e(d["title_en"])}</small></a>')
@@ -470,6 +469,7 @@ def main():
     page = put(page, "navseries", nav_series())
     page = put(page, "fseries", series_links)
     page = put(page, "freads", reads)
+    SHELL.write_text(page, encoding="utf-8", newline="\n")      # the other builders read these lists from the template
     (ROOT / "index.html").write_text(no_dashes(page), encoding="utf-8", newline="\n")
 
     import pages                                  # series pages + timeline (same folder)
@@ -480,8 +480,9 @@ def main():
     import portal                                 # preview of the new home page (not linked, noindex)
     portal.build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article)
     import search                                 # search.json + /search/
-    import veergatha                              # /veergatha/ (daily 9 AM IST series) + its hero article is in blog.build
-    urls = (["/"] + hub_urls + veergatha.build(public) + pages.build(public) + blog.build(public) + search.build(public)
+    (ROOT / "veergatha").mkdir(exist_ok=True)     # Veergatha is paused: its old address leads home
+    (ROOT / "veergatha" / "index.html").write_text(pages.redirect_page("/"), encoding="utf-8", newline=chr(10))
+    urls = (["/"] + hub_urls + pages.build(public) + blog.build(public) + search.build(public)
             + ["/privacy.html", "/terms.html"])
     vids = page_videos(public)
     lm = lastmods(allv, today)

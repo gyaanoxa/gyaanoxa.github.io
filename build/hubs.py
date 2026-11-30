@@ -29,6 +29,7 @@ def crumbs_ld(name, url):
 
 def articles():
     out = [json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "data" / "blog").glob("*.json")]
+    out = [a for a in out if not a.get("hidden")]
     return sorted(out, key=lambda a: (a.get("written") or "", a["slug"]), reverse=True)
 
 
@@ -37,7 +38,7 @@ def clean(t):
 
 
 def footer_lists(all_series):
-    series = '      <a href="/veergatha/">Veergatha: every morning 9 AM IST</a>\n' + "\n".join(f'      <a href="{pages.series_url(s["slug"])}">{e(s["title_en"])}</a>' for s in all_series)
+    series = "\n".join(f'      <a href="{pages.series_url(s["slug"])}">{e(s["title_en"])}</a>' for s in all_series)
     series += '\n      <a href="/series/">All series →</a>'
     reads = "\n".join(f'      <a href="{art_url(a["slug"])}">{e(clean(a["title"]))}</a>' for a in articles()[:5])
     reads += '\n      <a href="/blog/">All articles →</a>'

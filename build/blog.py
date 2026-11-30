@@ -110,7 +110,7 @@ def load_raw():
 
 def load_all():
     """Every article that has its own page (an article with "redirect_to" is merged into another one)."""
-    return {a["slug"]: a for a in load_raw() if not a.get("redirect_to")}
+    return {a["slug"]: a for a in load_raw() if not a.get("redirect_to") and not a.get("hidden")}
 
 
 AUTOLINKS = ROOT / "data" / "autolinks.json"
@@ -450,11 +450,6 @@ def index_page(arts, public, series, index):
         jump.append('<a href="#' + e(sl) + '">' + e(s["title_hi"].split(":")[0]) + "</a>")
         sections += inner.section("Series · " + str(len(s["parts"])) + " parts", s["title_hi"], "The full story and every part, in order.", '<div class="g4">' + "".join(article_card(a, public) for a in cards) + "</div>",
                                   ("Series page and quiz", series_url(sl)), alt=n % 2 == 1).replace('<section class="ps', '<section id="' + e(sl) + '" class="ps', 1)
-    import veergatha                       # the Veergatha block comes first, so a visitor from the blog finds it at once
-    vg_sec, vg_jump = veergatha.blog_section(arts, public)
-    if vg_sec:
-        sections = vg_sec + sections
-        jump.insert(0, vg_jump)
     singles = sorted((a for a in arts.values() if not a.get("series") and not a.get("veergatha")), key=lambda a: story_date(a, public), reverse=True)
     if singles:
         sections += inner.section("Stories", "Single stories", "", '<div class="g4">' + "".join(article_card(a, public) for a in singles) + "</div>",
@@ -464,7 +459,7 @@ def index_page(arts, public, series, index):
     search = ('<form class="bsearch" action="/search/" method="get" role="search">' + icon("search") + '<input type="search" name="q" placeholder="Search any story, king or festival" aria-label="Search stories">'
               '<button class="btn" type="submit">Search</button></form>')
     body = inner.banner("Blog", "Blog", "The Gyaanoxa Blog",
-                        "The long version of every video: the same facts and sources, with dates, the people in the story and the questions readers ask. Series articles are grouped part by part, and Veergatha, our morning series on India's heroes, has its own section.",
+                        "The long version of every video: the same facts and sources, with dates, the people in the story and the questions readers ask. Series articles are grouped part by part.",
                         [("book", str(len(arts)), "Articles"), ("layers", str(len(series)), "Series"), ("clock", str(total), "Minutes of reading")], extra=search)
     if singles:
         jump.append('<a href="#stories">Single stories</a>')
@@ -507,5 +502,10 @@ def build(public):
                 old = ROOT / "blog" / o / "index.html"
                 old.parent.mkdir(parents=True, exist_ok=True)
                 old.write_text(redirect_page(art_url(a["redirect_to"])), encoding="utf-8", newline="\n")
+    for a in load_raw():                            # hidden articles: their addresses lead to the blog
+        if a.get("hidden"):
+            old = ROOT / "blog" / (a.get("path") or a["slug"]) / "index.html"
+            old.parent.mkdir(parents=True, exist_ok=True)
+            old.write_text(redirect_page("/blog/"), encoding="utf-8", newline="\n")
     (ROOT / "blog" / "index.html").write_text(index_page(arts, public, series, index), encoding="utf-8", newline="\n")
     return ["/blog/"] + urls

@@ -106,13 +106,6 @@ def index_items(public):
             img = f"/assets/s/series/{sl}-380.webp"
         out.append(item("series", f'{s["title_hi"]} | {s["title_en"]}', s.get("about_en", ""), pages.series_url(sl), img,
                         blog.series_date(s), 0, sl + " " + s.get("about_hi", "")))
-    import veergatha                       # the Veergatha page: found by "veergatha", "maharana pratap", "9 AM" and the hero's key words
-    vg = veergatha.load()
-    hero = vg["heroes"][0]
-    out.append(item("series", f'{vg["title_hi"]} | {vg["title_en"]}: Indian heroes every morning at {vg["time_label"]}', vg["lead"],
-                    veergatha.URL, hero["image"], hero["parts"][0]["at"][:10], 0,
-                    "veergatha vigatha veer gatha maharana pratap haldighati chetak bhamashah diver daily morning 9 am " + " ".join(
-                        x["name_hi"] + " " + x["name_en"] for x in vg["heroes"])))
     for v in public.values():
         short = v.get("kind") == "short"
         own = ROOT / "assets" / "covers" / f"{v['id']}.webp"
