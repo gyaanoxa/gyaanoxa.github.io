@@ -395,6 +395,8 @@ def series_page(d, public, index, all_series):
 def timeline_page(tl, public, index):
     def target(ev):
         l = ev["link"]
+        if l.startswith("article:"):
+            return art_url(l[8:]), "Article", ""
         if l.startswith("/"):
             return f'{l}/', "Series", ""
         if l in public:

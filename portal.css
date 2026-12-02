@@ -1847,3 +1847,32 @@ h2 { font-size: clamp(22px, 2.5vw, 30px); }
 @media (max-width: 1280px) { .skg-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 960px) { .vg-hero { grid-template-columns: 1fr; padding: 14px; } .vg-parts, .vg-parts-page { grid-template-columns: 1fr; } .skg-4 { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .vg-when { min-width: 96px; font-size: 11.5px; } .vg-story li { flex-direction: column; gap: 6px; } .vg-story::before { display: none; } }
+
+/* ---- why: brand card (left of "Stories the way they were told at home") ---- */
+.wb { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: clamp(20px, 2.6vw, 32px); border-radius: 28px;
+  background: radial-gradient(120% 90% at 0% 0%, rgb(var(--blue-rgb) / .38), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgb(var(--acc) / .16), transparent 62%), var(--bg-2);
+  border: 1px solid rgb(var(--acc) / .35); box-shadow: var(--card-shadow); }
+.wb-top { display: flex; align-items: center; gap: 16px; }
+.wb-top img { flex: none; width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 0 0 6px rgb(var(--acc) / .1), 0 0 46px rgb(var(--acc) / .28); }
+.wb-name { display: block; font: 800 clamp(28px, 3vw, 36px)/1 var(--display); letter-spacing: -.01em; color: var(--text); }
+.wb-tag { display: block; margin-top: 6px; font: 700 clamp(18px, 1.8vw, 22px)/1.25 var(--display); color: var(--gold-t); }
+.wb-sign { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 16px; border-radius: 16px; font: 700 16px/1.3 var(--display); color: var(--text);
+  background: linear-gradient(120deg, rgb(var(--acc) / .16), rgb(var(--blue-rgb) / .2)); border: 1px solid var(--card-line); }
+.wb-sign svg { flex: none; width: 18px; height: 18px; color: var(--gold-t); }
+.wb-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.wb-pills a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; font: 700 14px/1 var(--display); color: var(--text-2); text-decoration: none;
+  background: rgb(var(--ov) / .06); border: 1px solid var(--line); transition: border-color .2s, color .2s, transform .2s; }
+.wb-pills a:hover { border-color: rgb(var(--acc) / .6); color: var(--text); transform: translateY(-2px); }
+.wb-pills svg { width: 15px; height: 15px; color: var(--gold-t); }
+.wb-stats { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 16px; border-top: 1px dashed var(--line-2); }
+.wb-stats span { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 6px; border-left: 1px solid var(--line); }
+.wb-stats span:first-child { border-left: 0; }
+.wb-stats b { font: 800 clamp(22px, 2.4vw, 30px)/1 var(--display); color: var(--gold-t); }
+.wb-stats small { font: 600 12px/1.2 var(--display); color: var(--muted); letter-spacing: .04em; text-align: center; }
+@media (max-width: 960px) { .why { gap: 20px; } }
+@media (max-width: 480px) { .wb-top img { width: 64px; height: 64px; } .wb-stats { grid-template-columns: repeat(2, 1fr); row-gap: 14px; } .wb-stats span:nth-child(3) { border-left: 0; } }
+
+/* ---- schedule: three cards in three columns, a dial that fits two times ---- */
+.skg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sk-dial2 b { font-size: 21px; letter-spacing: -.01em; }
+@media (max-width: 960px) { .skg { grid-template-columns: 1fr; } }

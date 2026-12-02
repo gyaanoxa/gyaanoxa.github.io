@@ -311,21 +311,27 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
     wy = [("shield", "Close to the sources", "Every story stays with its sources, told in simple Hindi."),
           ("layers", "One clear story", "Never a pile of versions. One account, told well."),
           ("film", "Three ways in", "A one-minute Short, a full video and a long article for every story.")]
-    why = ('<section id="why" class="ps ps-alt"><div class="pw"><div class="why"><div class="why-v"><div class="why-o"><img src="/assets/logo.webp" alt="Gyaanoxa" width="256" height="256" loading="lazy">'
-           '<span class="fl fl1">' + icon("film") + ' Hindi stories</span><span class="fl fl2">' + icon("shield") + ' Facts first</span><span class="fl fl3">' + icon("clock") + ' Every day</span></div>'
-           '<div class="why-s"><span><b>' + str(n_art) + '+</b><small>Stories</small></span><span><b>' + str(len(shorts)) + '</b><small>Shorts</small></span>'
-           '<span><b>' + str(n_ser) + '</b><small>Series</small></span></div></div><div class="why-t">'
+    pil_ic = {"history": "landmark", "science": "spark", "space": "compass", "tech": "zap", "mystery": "help"}
+    from pillars import chips as _pc
+    pills = "".join('<a href="' + e(h) + '">' + icon(pil_ic[k]) + e(hi) + "</a>" for k, hi, h in _pc())
+    why = ('<section id="why" class="ps ps-alt"><div class="pw"><div class="why"><div class="wb">'
+           '<div class="wb-top"><img src="/assets/logo.webp" alt="Gyaanoxa" width="84" height="84" loading="lazy"><div><b class="wb-name notranslate" translate="no">Gyaanoxa</b>'
+           '<span class="wb-tag">ज्ञान की असली कहानियाँ</span></div></div>'
+           '<p class="wb-sign">' + icon("spark") + 'एक मिनट दो, एक राज़ लो</p>'
+           '<div class="wb-pills">' + pills + '</div>'
+           '<div class="wb-stats"><span><b>' + str(n_art) + '+</b><small>Stories</small></span><span><b>' + str(len(shorts)) + '</b><small>Shorts</small></span>'
+           '<span><b>' + str(n_ser) + '</b><small>Series</small></span><span><b>2</b><small>New Shorts a day</small></span></div></div><div class="why-t">'
            '<span class="k-chip">' + icon("spark") + ' Why Gyaanoxa</span><h2>Stories the way they were told at home</h2>'
            "<p>Most of us learned history and science as lists of dates and formulas. Gyaanoxa tells the stories and the logic behind them: the prince who locked up his own father, the emperor who carved his regret in stone, the festival that lasts five days for a reason.</p>"
            '<div class="why-g">' + "".join('<div class="wy"><i class="wy-i">' + icon(ic) + "</i><b>" + t + "</b><p>" + x + "</p></div>" for ic, t, x in wy) + "</div>"
            '<div class="why-a"><a class="btn" href="/about/#story">Discover more ' + icon("arrow") + '</a><a class="btn ghost" href="https://www.youtube.com/@Gyaanoxa?sub_confirmation=1" target="_blank" rel="noopener">' + icon("play") + ' Subscribe</a>'
            '<span class="why-tr">' + icon("check") + " Free to watch, no sign-up</span></div></div></div></div></section>")
-    plans = [("zap", "Shorts", "Every day", "1 PM and 7 PM IST", ["A one-minute story", "On YouTube, Instagram and Facebook", "Hindi voice with captions on screen", "A long article for every Short"], "Watch Shorts", "/shorts/#all-shorts", True, "One story, one minute, every single day."),
-             ("film", "Full videos", "Every week", "6 PM IST", ["A full documentary, one sitting", "Chapters, an article and a quiz", "The finale of every story series"], "Watch documentaries", "/videos/#more-docs", False, "The whole story in one sitting, with chapters."),
-             ("flame", "Festival stories", "A day before", "1 PM IST", ["Diwali, Chhath, Dussehra and more", "Told as one clear story", "Planned dates, they may change"], "See what is next", "/coming-next/#schedule", False, "A special story the day before the festival.")]
+    plans = [("zap", "Shorts", "Every day", "1 & 7 PM IST", ["A one-minute story, twice a day", "History, science, space, tech and mysteries", "Hindi voice with captions on screen", "A long article for every Short"], "Watch Shorts", "/shorts/#all-shorts", True, "One story, one minute, 1 PM and 7 PM."),
+             ("film", "Full videos", "After a series", "6 PM IST", ["A full documentary, one sitting", "Chapters, an article and a quiz", "The finale of every story series"], "Watch documentaries", "/videos/#more-docs", False, "The whole story in one sitting, with chapters."),
+             ("flame", "Special days", "On or just before", "1 & 7 PM IST", ["Jayanti, punyatithi and national days", "Festivals like Diwali, Chhath and Dussehra", "Planned dates, they may change"], "See what is next", "/coming-next/#schedule", False, "A story for the day, posted on it or just before.")]
     def dial(tm):
         t, _, zone = tm.rpartition(" ")
-        return '<span class="sk-dial"><b>' + e(t) + "</b><small>" + e(zone) + "</small></span>"
+        return '<span class="sk-dial' + (" sk-dial2" if len(t) > 5 else "") + '"><b>' + e(t) + "</b><small>" + e(zone) + "</small></span>"
     pc = "".join('<article class="sk' + (" sk-hot" if hot else "") + '">'
                  + ('<em class="sk-flag">' + icon("spark") + " Most watched format</em>" if hot else "")
                  + '<div class="sk-top"><span class="ix-i">' + icon(ic) + '</span><span class="sk-cad">' + icon("clock") + " " + e(when) + "</span></div>"
@@ -334,7 +340,7 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
                  + '<a class="btn' + ("" if hot else " ghost") + '" href="' + href + '">' + e(cta) + " " + icon("arrow") + "</a></article>"
                  for ic, t, when, tm, items, cta, href, hot, blurb in plans)
     sched = ('<section id="schedule" class="ps"><div class="pw"><div class="sh"><span class="k-chip">Schedule</span><h2>When new stories go live</h2>'
-             "<p>A steady rhythm, so you always know when the next story is coming.</p></div><div class=\"skg skg-4\">" + pc + "</div>"
+             "<p>A steady rhythm, so you always know when the next story is coming.</p></div><div class=\"skg\">" + pc + "</div>"
              '<p class="note">Times are India time (IST). Festival and special-day dates are planned and may change.</p></div></section>')
 
     # ---- latest articles ----

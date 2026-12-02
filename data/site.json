@@ -123,32 +123,81 @@
    "title": "मंत्रियों पर भी जासूस?"
   },
   {
-   "at": "2026-12-01T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Rajendra Prasad",
-   "title": "बहन की मौत, फिर भी परेड?",
-   "article": "rajendra-prasad"
-  },
-  {
    "at": "2026-12-02T13:00:00+05:30",
    "kind": "Special day",
    "label": "Rajendra Prasad Jayanti",
    "title": "3 साल जेल, फिर पहले राष्ट्रपति",
-   "article": "rajendra-prasad-2"
+   "article": "rajendra-prasad-3"
   },
   {
    "at": "2026-12-02T19:00:00+05:30",
+   "kind": "Short",
+   "label": "Chanakya",
+   "title": "चाणक्य को ज़िंदा किसने जलाया?",
+   "article": "chanakya-story"
+  },
+  {
+   "at": "2026-12-03T13:00:00+05:30",
+   "kind": "Special day",
+   "label": "Navy Day",
+   "title": "3 छोटी नावें, कराची में आग",
+   "article": "navy-day-history"
+  },
+  {
+   "at": "2026-12-03T19:00:00+05:30",
+   "kind": "Special day",
+   "label": "Rajendra Prasad Jayanti",
+   "title": "बहन का शव घर पर था, और वो परेड में गए",
+   "article": "rajendra-prasad-4"
+  },
+  {
+   "at": "2026-12-04T13:00:00+05:30",
+   "kind": "Short",
+   "label": "Tantia Bhil",
+   "title": "3 दिन में जेल तोड़ने वाले मामा",
+   "article": "tantia-bhil"
+  },
+  {
+   "at": "2026-12-04T19:00:00+05:30",
    "kind": "Short",
    "label": "Padmanabhaswamy",
    "title": "तहखाने में सोने के विष्णु, Vault B बंद",
    "article": "padmanabhaswamy"
   },
   {
-   "at": "2026-12-03T19:00:00+05:30",
+   "at": "2026-12-05T13:00:00+05:30",
    "kind": "Short",
-   "label": "Chanakya",
-   "title": "चाणक्य को ज़िंदा किसने जलाया?",
-   "article": "chanakya-story"
+   "label": "Ambedkar and the Mahad Satyagraha",
+   "title": "108 मटके डालकर तालाब शुद्ध क्यों किया?",
+   "article": "mahad"
+  },
+  {
+   "at": "2026-12-05T19:00:00+05:30",
+   "kind": "Short",
+   "label": "Ashoka Edict",
+   "title": "1963 में कंधार से मिला अशोक का संदेश",
+   "article": "ashoka-greek-edict"
+  },
+  {
+   "at": "2026-12-06T13:00:00+05:30",
+   "kind": "Special day",
+   "label": "Armed Forces Flag Day",
+   "title": "सैनिकों के नाम एक दिन",
+   "article": "flag-day-fund"
+  },
+  {
+   "at": "2026-12-06T19:00:00+05:30",
+   "kind": "Short",
+   "label": "Maurya End",
+   "title": "सेना की परेड में सम्राट का कत्ल",
+   "article": "maurya-end"
+  },
+  {
+   "at": "2026-12-07T13:00:00+05:30",
+   "kind": "Special day",
+   "label": "Khudiram Bose",
+   "title": "18 में फांसी, फिर भी मुस्कान",
+   "article": "khudiram-bose-jayanti"
   }
  ]
 }
