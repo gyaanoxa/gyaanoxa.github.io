@@ -332,7 +332,7 @@ def series_page(d, public, index, all_series):
 {poster}  <section id="episodes">
     <div class="wrap">
       <div class="head"><div><p class="eyebrow">Episodes</p><h2>The story, part by part</h2>
-      <p class="sub">One part every evening at 7 PM IST. After the last part, the whole story as one video.</p></div></div>
+      <p class="sub">One part each day. After the last part, the whole story as one video.</p></div></div>
       <div class="parts">
 {chr(10).join(cards)}
       </div>
@@ -386,7 +386,7 @@ def series_page(d, public, index, all_series):
                              "inLanguage": "hi"})
     desc = (d.get("about_en") or d["title_en"])[:300]
     kw = [d["title_hi"], d["title_en"], f"{d['title_en']} in Hindi", f"{slug} history in Hindi", "भारत का इतिहास",
-          "Indian history in Hindi", "Gyaanoxa"]
+          "Indian history in Hindi", "science in Hindi", "space facts in Hindi", "technology in Hindi", "रहस्य", "ज्ञान", "Gyaanoxa"]
     head = f'  <meta name="keywords" content="{e(", ".join(kw))}">' + chr(10)
     return page(d.get("seo_title") or f"{d['title_hi']} | {d['title_en']} | Gyaanoxa", d.get("seo_desc") or desc,
                 series_url(slug), image, body, ld, index, QUIZ_JS, head)

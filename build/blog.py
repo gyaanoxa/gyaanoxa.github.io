@@ -9,6 +9,7 @@ from pathlib import Path
 
 import links
 import pages
+import pillars
 from pages import SITE, art_path, art_url, e, page, redirect_page, series_url, when
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -368,7 +369,7 @@ def article_page(a, arts, public, series, index):
          "inLanguage": "hi", "datePublished": a.get("written", ""), "keywords": ", ".join(a.get("keywords", [])),
          "image": SITE + img, "url": f"{SITE}{art_url(slug)}",
          "dateModified": a.get("written", ""), "mainEntityOfPage": f"{SITE}{art_url(slug)}", "wordCount": words(a),
-         "articleSection": s["title_en"] if s else "Indian History",
+         "articleSection": s["title_en"] if s else pillars.section_name(a),
          "about": [{"@type": "Person", "name": n} for n, _ in a.get("people", [])][:6] or None,
          "author": {"@type": "Organization", "name": "Gyaanoxa", "url": SITE},
          "publisher": {"@type": "Organization", "name": "Gyaanoxa", "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon-512.png"}}},
@@ -388,7 +389,7 @@ def article_page(a, arts, public, series, index):
     head = (f'  <meta name="keywords" content="{e(", ".join(a.get("keywords", [])))}">\n'
             f'  <meta property="article:published_time" content="{e(d0)}">\n'
             f'  <meta property="article:modified_time" content="{e(d0)}">\n'
-            f'  <meta property="article:section" content="{e(s["title_en"] if s else "Indian History")}">\n'
+            f'  <meta property="article:section" content="{e(s["title_en"] if s else pillars.section_name(a))}">\n'
             + "".join(f'  <meta property="article:tag" content="{e(k)}">\n' for k in a.get("keywords", [])))
     return page(a.get("seo_title") or f"{a['title']} | Gyaanoxa", a.get("seo_desc") or a.get("description", ""), art_url(slug),
                 SITE + img, body, ld, index, READ_JS, head, "article")
@@ -435,8 +436,32 @@ def newest_series(series):
     return sorted(series, key=lambda k: series_date(series[k]), reverse=True)
 
 
-def index_page(arts, public, series, index):
+def pillar_items(arts):
+    """(key, Hindi name, address) for the pillar filter; a pillar without an article is left out. Empty while only
+    one pillar has articles, because a filter would show the same list."""
+    n = pillars.counts(arts.values())
+    items = [(k, hi, "/blog/" + k + "/") for k, hi, _en, _t in pillars.PILLARS if n[k]]
+    if n[pillars.JAYANTI[0]]:
+        items.append((pillars.JAYANTI[0], pillars.JAYANTI[1], "/blog/" + pillars.JAYANTI[0] + "/"))
+    return items if len(items) > 1 or n[pillars.JAYANTI[0]] else []
+
+
+def pillar_row(arts, active):
+    items = pillar_items(arts)
+    if not items:
+        return ""
+    items = [("", "सभी", "/blog/")] + items
+    return ('<nav class="jumpbar" aria-label="Pillars"><div class="wrap">' + "".join(
+        '<a href="' + h + '"' + (' aria-current="page"' if k == active else "") + ">" + e(t) + "</a>" for k, t, h in items) + "</div></nav>")
+
+
+def index_page(arts, public, series, index, pillar=""):
     import inner
+    allarts = arts
+    if pillar == pillars.JAYANTI[0]:
+        arts = {k: a for k, a in arts.items() if a.get("jayanti")}
+    elif pillar:
+        arts = {k: a for k, a in arts.items() if pillars.pillar_of(a) == pillar}
     from portal import article_card
     sections = ""
     jump = []
@@ -464,9 +489,13 @@ def index_page(arts, public, series, index):
     if singles:
         jump.append('<a href="#stories">Single stories</a>')
     bar = '<nav class="jumpbar" aria-label="Series"><div class="wrap">' + "".join(jump) + "</div></nav>" if jump else ""
-    body = inner.wrap(body + bar + sections + inner.follow())
+    body = inner.wrap(body + pillar_row(allarts, pillar) + bar + sections + inner.follow())
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Gyaanoxa Blog", "url": f"{SITE}/blog/", "inLanguage": "hi"}
-    return page("इतिहास की कहानियाँ पढ़ें | Indian History Blog in Hindi", "Gyaanoxa के हर वीडियो की कहानी विस्तार से। अशोक, अजातशत्रु, दिवाली, कोहिनूर और भारत के इतिहास के अनसुने सच।",
+    if pillar:
+        name = next((p[1] + " | " + p[2] for p in pillars.PILLARS if p[0] == pillar), pillars.JAYANTI[1] + " | Jayanti and Days")
+        return page(name + " Stories in Hindi | Gyaanoxa Blog", "Gyaanoxa की " + name.split(" | ")[0] + " कहानियाँ विस्तार से, स्रोत के साथ।",
+                    f"/blog/{pillar}/", f"{SITE}/assets/og.jpg", body, ld, index)
+    return page("ज्ञान की कहानियाँ पढ़ें | History, Science & Space Blog in Hindi", "Gyaanoxa के हर वीडियो की कहानी विस्तार से: इतिहास, विज्ञान, अंतरिक्ष, तकनीक और रहस्य, स्रोत के साथ।",
                 "/blog/", f"{SITE}/assets/og.jpg", body, ld, index)
 
 
@@ -508,4 +537,10 @@ def build(public):
             old.parent.mkdir(parents=True, exist_ok=True)
             old.write_text(redirect_page("/blog/"), encoding="utf-8", newline="\n")
     (ROOT / "blog" / "index.html").write_text(index_page(arts, public, series, index), encoding="utf-8", newline="\n")
-    return ["/blog/"] + urls
+    extra = []
+    for key, _hi, addr in pillar_items(arts):        # /blog/science/ ... only for a pillar that has articles
+        out = ROOT / "blog" / key / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(index_page(arts, public, series, index, key), encoding="utf-8", newline="\n")
+        extra.append(addr)
+    return ["/blog/"] + extra + urls

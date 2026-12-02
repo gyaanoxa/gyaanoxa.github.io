@@ -171,4 +171,4 @@ def byline(a):
         txt = ""
     word = "Updated" if a.get("updated") else "Published"
     return ('<div class="byline"><span class="bl-i">' + USER + '</span>'
-            '<span><b class="notranslate" translate="no">Gyaanoxa</b><small>Indian history in Hindi' + (" · " + word + " " + txt if txt else "") + "</small></span></div>")
+            '<span><b class="notranslate" translate="no">Gyaanoxa</b><small>History • Science • Space in Hindi' + (" · " + word + " " + txt if txt else "") + "</small></span></div>")

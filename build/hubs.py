@@ -56,8 +56,8 @@ def feed():
         items.append(f"<item><title>{e(clean(a['title']))}</title><link>{url}</link><guid>{url}</guid>"
                      f"<pubDate>{format_datetime(when)}</pubDate><description>{e(a.get('description', ''))}</description></item>")
     (ROOT / "feed.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Gyaanoxa: भारत के अनसुने सच</title>'
-        f'<link>{SITE}/</link><description>True stories from Indian history in simple Hindi.</description><language>hi</language>'
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Gyaanoxa: ज्ञान की असली कहानियाँ</title>'
+        f'<link>{SITE}/</link><description>True stories of history, science, space, tech and mysteries in simple Hindi.</description><language>hi</language>'
         + "".join(items) + "</channel></rss>\n", encoding="utf-8", newline="\n")
 
 

@@ -35,6 +35,12 @@ IC = {
 }
 
 
+
+def pillar_chips():
+    from pillars import chips
+    return "".join('<a href="' + e(h) + '">' + e(hi) + "</a>" for _k, hi, h in chips())
+
+
 def icon(name, cls="ic-svg"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC[name]}</svg>'
 
@@ -243,13 +249,14 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
               '<a class="hf hf-ig" href="https://www.instagram.com/gyaanoxa" target="_blank" rel="noopener" aria-label="Instagram">' + icon("instagram") + "</a>"
               '<a class="hf hf-fb" href="https://www.facebook.com/gyaanoxa" target="_blank" rel="noopener" aria-label="Facebook">' + icon("facebook") + "</a></div>")
     hero = ('<section class="ph"><div class="pw ph-grid">' + CHAKRA + '<div class="ph-l"><div class="ph-tags"><span class="k-chip">' + icon("spark") + ' Welcome to Gyaanoxa</span>'
-            '<span class="ph-live"><i></i>New Short every evening, 7 PM IST</span></div>'
-            "<h1>भारत के <span>अनसुने सच</span></h1>"
-            '<p class="ph-sub">Untold truths of Indian history</p>'
-            '<p class="ph-lead">True stories from Indian history that most of us never heard in school. Kings, wars, festivals and old mysteries, told as one clear story in simple Hindi.</p>'
+            '<span class="ph-live"><i></i>New Shorts every day, 1 PM and 7 PM IST</span></div>'
+            "<h1>ज्ञान की <span>असली कहानियाँ</span></h1>"
+            '<p class="ph-sub">History • Science • Space • Tech • Mysteries</p>'
+            '<p class="ph-lead">वो बातें जो किताबों में छूट गईं: इतिहास के वीर, विज्ञान का लॉजिक, अंतरिक्ष के सवाल, तकनीक कैसे काम करती है और अनसुलझे रहस्य। हर कहानी 60 सेकंड में, आसान हिंदी में, स्रोत के साथ। एक मिनट दो, एक राज़ लो।</p>'
             '<form class="bsearch ph-search" action="/search/" method="get" role="search">' + icon("search") + '<input type="search" name="q" placeholder="Search any story, king or festival" aria-label="Search stories">'
             '<button class="btn" type="submit">Search</button></form>'
             '<div class="ph-topics"><span>Popular</span>' + "".join('<a href="/search/?q=' + e(x.replace(" ", "+")) + '">' + e(x) + "</a>" for x in ("Ashoka", "Birsa Munda", "Chanakya", "Kalinga War", "26/11 Mumbai attacks", "Diwali")) + "</div>"
+            '<div class="ph-topics"><span>Explore</span>' + pillar_chips() + "</div>"
             '<div class="ph-cta"><a class="btn" href="https://www.youtube.com/@Gyaanoxa?sub_confirmation=1" target="_blank" rel="noopener">' + icon("play") + ' Subscribe on YouTube</a>'
             '<a class="btn ghost" href="/blog/">Explore the stories</a></div>'
             + cb + follow + '</div>'
@@ -258,8 +265,8 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
     vg = ""
 
     # ---- three feature cards ----
-    tri = [("/about/#story", "users", "About us", "Who we are", "A Hindi channel about the parts of Indian history that textbooks skip: kings and wars, festivals, scientists and a few old mysteries.", ["Simple Hindi", "Sources named"]),
-           ("/series/#series", "landmark", "What we cover", "Stories, part by part", "Big stories come out one short part each evening, then as one full video with an article and a quiz.", ["A Short each evening", "Full video", "Quiz"]),
+    tri = [("/about/#story", "users", "About us", "Who we are", "A Hindi knowledge channel: true stories of history, science, space, tech and mysteries, one question answered in about a minute.", ["Simple Hindi", "Sources named"]),
+           ("/series/#series", "landmark", "What we cover", "Stories, part by part", "Big stories come out one short part each day, then as one full video with an article and a quiz.", ["Shorts every day", "Full video", "Quiz"]),
            ("/about/#how", "shield", "How we work", "Facts first", "Every story stays close to its sources, with credit for every picture, and is told as one clear account.", ["One clear story", "Picture credits"])]
     trio = ('<section class="ps"><div class="pw"><div class="trio">' + "".join(
         '<a class="tc" href="' + h + '"><span class="tc-n">0' + str(k) + '</span><div class="tc-head"><span class="tc-i">' + icon(ic) + "</span><small>" + lbl + "</small></div>"
@@ -270,7 +277,7 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
     # ---- icon cards ----
     cards = "".join([
         icard("film", "Documentaries", "Full-length stories in one sitting.", "/videos/", str(len(longs)) + " videos"),
-        icard("zap", "Shorts", "One story in a minute, every evening.", "/shorts/", str(len(shorts)) + " Shorts"),
+        icard("zap", "Shorts", "One story in a minute, twice a day.", "/shorts/", str(len(shorts)) + " Shorts"),
         icard("layers", "Series", "Big stories told part by part.", "/series/", str(n_ser) + " series"),
         icard("book", "Articles", "The long version with dates and people.", "/blog/", str(n_art) + " articles"),
         icard("clock", "Timeline", "Indian history in order, moment by moment.", "/timeline/"),
@@ -292,12 +299,12 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
     # ---- latest videos + shorts ----
     vids = ('<section id="documentaries" class="ps"><div class="pw"><div class="sh sh-row"><div><span class="k-chip">Watch</span><h2>Latest documentaries</h2><p>The whole story in one sitting.</p></div>'
             '<a class="sh-a" href="/videos/#more-docs">View all ' + icon("arrow") + '</a></div><div class="g4">' + "".join(video_card(v, show) for v in longs[:4]) + "</div></div></section>")
-    shs = ('<section id="shorts" class="ps ps-alt"><div class="pw"><div class="sh sh-row"><div><span class="k-chip">Shorts</span><h2>One story in a minute</h2><p>A new Short every evening at 7 PM IST.</p></div>'
+    shs = ('<section id="shorts" class="ps ps-alt"><div class="pw"><div class="sh sh-row"><div><span class="k-chip">Shorts</span><h2>One story in a minute</h2><p>New Shorts every day at 1 PM and 7 PM IST.</p></div>'
            '<a class="sh-a" href="/shorts/#all-shorts">View all ' + icon("arrow") + '</a></div><div class="g5">' + "".join(video_card(v, show) for v in shorts[:10]) + "</div></div></section>")
 
     # ---- series ----
     ser = ('<section id="series" class="ps"><div class="pw"><div class="sh sh-row"><div><span class="k-chip">Series</span><h2>Stories told part by part</h2>'
-           "<p>One short part every evening, then the whole story as one video.</p></div><a class=\"sh-a\" href=\"/series/#series\">All series " + icon("arrow") + '</a></div>'
+           "<p>One short part each day, then the whole story as one video.</p></div><a class=\"sh-a\" href=\"/series/#series\">All series " + icon("arrow") + '</a></div>'
            '<div class="g3' + (" g-five" if len(series) == 5 else "") + '">' + "".join(scard(d) for d in series) + "</div></div></section>")
 
     # ---- why + schedule ----
@@ -305,15 +312,15 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
           ("layers", "One clear story", "Never a pile of versions. One account, told well."),
           ("film", "Three ways in", "A one-minute Short, a full video and a long article for every story.")]
     why = ('<section id="why" class="ps ps-alt"><div class="pw"><div class="why"><div class="why-v"><div class="why-o"><img src="/assets/logo.webp" alt="Gyaanoxa" width="256" height="256" loading="lazy">'
-           '<span class="fl fl1">' + icon("film") + ' Hindi stories</span><span class="fl fl2">' + icon("shield") + ' Facts first</span><span class="fl fl3">' + icon("clock") + ' Every evening</span></div>'
+           '<span class="fl fl1">' + icon("film") + ' Hindi stories</span><span class="fl fl2">' + icon("shield") + ' Facts first</span><span class="fl fl3">' + icon("clock") + ' Every day</span></div>'
            '<div class="why-s"><span><b>' + str(n_art) + '+</b><small>Stories</small></span><span><b>' + str(len(shorts)) + '</b><small>Shorts</small></span>'
            '<span><b>' + str(n_ser) + '</b><small>Series</small></span></div></div><div class="why-t">'
-           '<span class="k-chip">' + icon("spark") + ' Why Gyaanoxa</span><h2>History the way it was told at home</h2>'
-           "<p>Most of us learned history as a list of dates. Gyaanoxa tells the stories behind them: the prince who locked up his own father, the emperor who carved his regret in stone, the festival that lasts five days for a reason.</p>"
+           '<span class="k-chip">' + icon("spark") + ' Why Gyaanoxa</span><h2>Stories the way they were told at home</h2>'
+           "<p>Most of us learned history and science as lists of dates and formulas. Gyaanoxa tells the stories and the logic behind them: the prince who locked up his own father, the emperor who carved his regret in stone, the festival that lasts five days for a reason.</p>"
            '<div class="why-g">' + "".join('<div class="wy"><i class="wy-i">' + icon(ic) + "</i><b>" + t + "</b><p>" + x + "</p></div>" for ic, t, x in wy) + "</div>"
            '<div class="why-a"><a class="btn" href="/about/#story">Discover more ' + icon("arrow") + '</a><a class="btn ghost" href="https://www.youtube.com/@Gyaanoxa?sub_confirmation=1" target="_blank" rel="noopener">' + icon("play") + ' Subscribe</a>'
            '<span class="why-tr">' + icon("check") + " Free to watch, no sign-up</span></div></div></div></div></section>")
-    plans = [("zap", "Shorts", "Every evening", "7 PM IST", ["A one-minute story", "On YouTube, Instagram and Facebook", "Hindi voice with captions on screen", "A long article for every Short"], "Watch Shorts", "/shorts/#all-shorts", True, "One story, one minute, every single evening."),
+    plans = [("zap", "Shorts", "Every day", "1 PM and 7 PM IST", ["A one-minute story", "On YouTube, Instagram and Facebook", "Hindi voice with captions on screen", "A long article for every Short"], "Watch Shorts", "/shorts/#all-shorts", True, "One story, one minute, every single day."),
              ("film", "Full videos", "Every week", "6 PM IST", ["A full documentary, one sitting", "Chapters, an article and a quiz", "The finale of every story series"], "Watch documentaries", "/videos/#more-docs", False, "The whole story in one sitting, with chapters."),
              ("flame", "Festival stories", "A day before", "1 PM IST", ["Diwali, Chhath, Dussehra and more", "Told as one clear story", "Planned dates, they may change"], "See what is next", "/coming-next/#schedule", False, "A special story the day before the festival.")]
     def dial(tm):
@@ -345,14 +352,14 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
     # ---- contact ----
     contact = ('<section id="contact" class="ps ps-alt"><div class="pw"><div class="ct"><div class="ct-l"><span class="k-chip">Contact</span><h2>Suggest a story, or tell us what we got wrong</h2>'
                "<p>Got a topic idea, spotted a mistake, or want to work together? Write to us. We read every message.</p><ul>"
-               "<li>" + icon("check") + "Suggest a story from Indian history</li><li>" + icon("check") + "Report a mistake or a wrong date</li><li>" + icon("check") + "Work with Gyaanoxa</li></ul></div>"
+               "<li>" + icon("check") + "Suggest a story from history, science, space or tech</li><li>" + icon("check") + "Report a mistake or a wrong date</li><li>" + icon("check") + "Work with Gyaanoxa</li></ul></div>"
                '<div class="ct-r"><span class="ix-i">' + icon("mail") + "</span><h3>Write to us</h3><p>gyaanoxa@gmail.com</p>"
                '<a class="btn" href="mailto:gyaanoxa@gmail.com?subject=Story%20suggestion">Send an email ' + icon("arrow") + '</a><a class="btn ghost" href="/contact/#write">Contact page</a></div></div></div></section>')
 
     body = '<div class="portal">' + hero + vg + trio + explore + nextsec + vids + shs + ser + why + sched + art + topics + contact + "</div>"
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', index, re.S)
     ld = json.loads(m.group(1)) if m else {"@context": "https://schema.org", "@type": "WebSite", "name": "Gyaanoxa", "url": SITE + "/"}
-    (ROOT / "index.html").write_text(page("Indian History in Hindi: भारत के अनसुने सच | Gyaanoxa",
-                                         "Indian history in simple Hindi: emperors, wars and untold stories. A new Short every evening at 7 PM IST, on YouTube, Instagram and Facebook.",
+    (ROOT / "index.html").write_text(page("Gyaanoxa: ज्ञान की असली कहानियाँ | History, Science & Space in Simple Hindi",
+                                         "True stories of history, science, space, tech and mysteries in simple Hindi, one question answered in about a minute. New Shorts every day at 1 PM and 7 PM IST on YouTube, Instagram and Facebook.",
                                          "/", SITE + "/assets/og.jpg", body, ld, index, COUNT_JS + NEXT_JS + HN_JS), encoding="utf-8", newline=chr(10))
     return []
