@@ -37,7 +37,7 @@ def follow():
         return ('<a class="fp ' + cls + '" href="' + href + '" target="_blank" rel="noopener"' + extra + '><i><svg><use href="#' + ic + '"/></svg></i>'
                 "<span><b>" + name + "</b><small>" + sub + "</small></span></a>")
     return ('<section class="ps"><div class="pw"><div class="fcta"><div class="fcta-l"><img class="fcta-logo" src="/assets/logo-128.webp" alt="" width="64" height="64" loading="lazy">'
-            '<div><span class="ph-live"><i></i>New Shorts 1 PM and 7 PM IST, every day</span>'
+            '<div><span class="ph-live"><i></i>New Shorts every day at 7 PM IST</span>'
             "<h2>Never miss a story</h2><p>On YouTube, Instagram and Facebook. Free to watch, no sign-up.</p></div></div>"
             '<div class="fcta-a">' + plat("fp-yt", "i-yt", "YouTube", "Subscribe", YT + "?sub_confirmation=1")
             + plat("fp-ig", "i-ig", "Instagram", "Follow", IG) + plat("fp-fb", "i-fb", "Facebook", "Follow", FB) + "</div></div></div></section>")
@@ -105,8 +105,8 @@ SHORTS_JS = """
 
 def shorts_page(shorts, show, index):
     top = sorted(shorts, key=lambda v: -v.get("views", 0))[:10]
-    body = banner("Shorts", "Shorts", "One story in a minute", "Every Gyaanoxa Short in one place. New ones go live every day at 1 PM and 7 PM IST, on YouTube, Instagram and Facebook.",
-                  [("zap", str(len(shorts)), "Shorts so far"), ("clock", "2 a day", "1 PM and 7 PM IST"), ("film", "1 min", "One story each")])
+    body = banner("Shorts", "Shorts", "One story in a minute", "Every Gyaanoxa Short in one place. New ones go live every day at 7 PM IST (special days also at 1 PM), on YouTube, Instagram and Facebook.",
+                  [("zap", str(len(shorts)), "Shorts so far"), ("clock", "Daily", "7 PM IST"), ("film", "1 min", "One story each")])
     body += section("Popular", "Most watched", "", '<div class="g5">' + "".join(video_card(v, show) for v in top) + "</div>", ("On YouTube", YT + "/shorts"), sid="popular")
     smap = {a["short"]: a["series"] for a in blog.load_all().values() if a.get("short") and a.get("series")}
     sinfo = blog.series_info()
@@ -197,9 +197,9 @@ CN_JS = """
 
 def next_page(cards, index):
     body = banner("Coming next", "Coming next", "What is coming next",
-                  "What goes live next on YouTube, Instagram and Facebook. Shorts at 1 PM and 7 PM, full videos at 6 PM, festival stories a day before the festival.",
+                  "What goes live next on YouTube, Instagram and Facebook. a Short every day at 7 PM, special-day stories at 1 PM the day before.",
                   [("zap", "1 PM + 7 PM", "Shorts, IST"), ("film", "6 PM", "Full videos, IST"), ("flame", "1 PM", "Festival stories")])
-    rows = [("zap", "Shorts", "Every day", "1 PM and 7 PM IST"), ("film", "Full videos", "Every week", "6 PM IST"), ("flame", "Festival stories", "A day before", "1 PM IST")]
+    rows = [("zap", "Shorts", "Every day", "7 PM IST"), ("film", "Full videos", "Now and then", "6 PM IST"), ("flame", "Festival stories", "A day before", "1 PM IST")]
     side = ('<aside class="cn-side"><div class="cn-next" id="cn-next"><span class="ph-live"><i></i>Next release in</span><b id="cn-time">...</b><small id="cn-title"></small></div>'
             '<div class="cn-plan"><p class="vside-h">' + icon("clock") + " The weekly rhythm</p>"
             + "".join('<div class="cn-row"><i class="vs-i">' + icon(ic) + "</i><span><b>" + t1 + "</b><small>" + t2 + "</small></span><em>" + t3 + "</em></div>" for ic, t1, t2, t3 in rows)
@@ -218,7 +218,7 @@ def next_page(cards, index):
 FAQ = [
     ("What is Gyaanoxa?", "Gyaanoxa (ज्ञानोक्सा) is a Hindi knowledge channel: true stories from history, science, space, tech and "
      "mysteries, one question answered in about a minute, with the sources named."),
-    ("When do new videos come?", "Every day at 1 PM and 7 PM IST. A big story first comes out part by part "
+    ("When do new videos come?", "Every day at 7 PM IST, and at 1 PM the day before a special day. A big story first comes out part by part "
      "as Shorts, and the full video follows at 6 PM after the last part. Festival stories come out a day before the festival."),
     ("Where does the information come from?", "From history books, inscriptions and encyclopaedias, mostly Wikipedia and the "
      "sources it cites. Every video description names its source. Legends are told as legends, for example \"the old books say\"."),
@@ -237,7 +237,7 @@ STEPS = [
     ("book", "2. Read the sources", "History books, inscriptions and encyclopaedias. Every story is told as one clear account."),
     ("scroll", "3. Write in simple Hindi", "One clear story for a one minute Short, and a longer version for the full video and the article."),
     ("shield", "4. Pictures with credit", "Old paintings and photos are credited by name and licence. Drawn scenes only explain what words cannot."),
-    ("play", "5. Publish everywhere", "YouTube, Instagram and Facebook: Shorts at 1 PM and 7 PM IST, then the long article goes up on this website."),
+    ("play", "5. Publish everywhere", "YouTube, Instagram and Facebook: Shorts at 7 PM IST (1 PM on special days), then the long article goes up on this website."),
     ("mail", "6. Listen and fix", "Comments and emails decide the next topics, and every correction with a source is applied."),
 ]
 

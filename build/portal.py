@@ -249,7 +249,7 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
               '<a class="hf hf-ig" href="https://www.instagram.com/gyaanoxa" target="_blank" rel="noopener" aria-label="Instagram">' + icon("instagram") + "</a>"
               '<a class="hf hf-fb" href="https://www.facebook.com/gyaanoxa" target="_blank" rel="noopener" aria-label="Facebook">' + icon("facebook") + "</a></div>")
     hero = ('<section class="ph"><div class="pw ph-grid">' + CHAKRA + '<div class="ph-l"><div class="ph-tags"><span class="k-chip">' + icon("spark") + ' Welcome to Gyaanoxa</span>'
-            '<span class="ph-live"><i></i>New Shorts every day, 1 PM and 7 PM IST</span></div>'
+            '<span class="ph-live"><i></i>New Shorts every day at 7 PM IST</span></div>'
             "<h1>ज्ञान की <span>असली कहानियाँ</span></h1>"
             '<p class="ph-sub">History • Science • Space • Tech • Mysteries</p>'
             '<p class="ph-lead">वो बातें जो किताबों में छूट गईं: इतिहास के वीर, विज्ञान का लॉजिक, अंतरिक्ष के सवाल, तकनीक कैसे काम करती है और अनसुलझे रहस्य। हर कहानी 60 सेकंड में, आसान हिंदी में, स्रोत के साथ। एक मिनट दो, एक राज़ लो।</p>'
@@ -277,7 +277,7 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
     # ---- icon cards ----
     cards = "".join([
         icard("film", "Documentaries", "Full-length stories in one sitting.", "/videos/", str(len(longs)) + " videos"),
-        icard("zap", "Shorts", "One story in a minute, twice a day.", "/shorts/", str(len(shorts)) + " Shorts"),
+        icard("zap", "Shorts", "One story in a minute, every day.", "/shorts/", str(len(shorts)) + " Shorts"),
         icard("layers", "Series", "Big stories told part by part.", "/series/", str(n_ser) + " series"),
         icard("book", "Articles", "The long version with dates and people.", "/blog/", str(n_art) + " articles"),
         icard("clock", "Timeline", "Indian history in order, moment by moment.", "/timeline/"),
@@ -326,9 +326,9 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
            '<div class="why-g">' + "".join('<div class="wy"><i class="wy-i">' + icon(ic) + "</i><b>" + t + "</b><p>" + x + "</p></div>" for ic, t, x in wy) + "</div>"
            '<div class="why-a"><a class="btn" href="/about/#story">Discover more ' + icon("arrow") + '</a><a class="btn ghost" href="https://www.youtube.com/@Gyaanoxa?sub_confirmation=1" target="_blank" rel="noopener">' + icon("play") + ' Subscribe</a>'
            '<span class="why-tr">' + icon("check") + " Free to watch, no sign-up</span></div></div></div></div></section>")
-    plans = [("zap", "Shorts", "Every day", "1 & 7 PM IST", ["A one-minute story, twice a day", "History, science, space, tech and mysteries", "Hindi voice with captions on screen", "A long article for every Short"], "Watch Shorts", "/shorts/#all-shorts", True, "One story, one minute, 1 PM and 7 PM."),
+    plans = [("zap", "Shorts", "Every day", "7 PM IST", ["A one-minute story, every day", "History, science, space, tech and mysteries", "Hindi voice with captions on screen", "A long article for every Short"], "Watch Shorts", "/shorts/#all-shorts", True, "One story, one minute, every evening."),
              ("film", "Full videos", "After a series", "6 PM IST", ["A full documentary, one sitting", "Chapters, an article and a quiz", "The finale of every story series"], "Watch documentaries", "/videos/#more-docs", False, "The whole story in one sitting, with chapters."),
-             ("flame", "Special days", "On or just before", "1 & 7 PM IST", ["Jayanti, punyatithi and national days", "Festivals like Diwali, Chhath and Dussehra", "Planned dates, they may change"], "See what is next", "/coming-next/#schedule", False, "A story for the day, posted on it or just before.")]
+             ("flame", "Special days", "On or just before", "1 PM IST", ["Jayanti, punyatithi and national days", "Festivals like Diwali, Chhath and Dussehra", "Planned dates, they may change"], "See what is next", "/coming-next/#schedule", False, "A story for the day, posted on it or just before.")]
     def dial(tm):
         t, _, zone = tm.rpartition(" ")
         return '<span class="sk-dial' + (" sk-dial2" if len(t) > 5 else "") + '"><b>' + e(t) + "</b><small>" + e(zone) + "</small></span>"
