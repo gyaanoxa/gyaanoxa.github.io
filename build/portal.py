@@ -365,7 +365,7 @@ def build(longs, shorts, allv, site, now, show, upcoming_cards, upcoming_article
     body = '<div class="portal">' + hero + vg + trio + explore + nextsec + vids + shs + ser + why + sched + art + topics + contact + "</div>"
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', index, re.S)
     ld = json.loads(m.group(1)) if m else {"@context": "https://schema.org", "@type": "WebSite", "name": "Gyaanoxa", "url": SITE + "/"}
-    (ROOT / "index.html").write_text(page("Gyaanoxa: ज्ञान की असली कहानियाँ | History, Science & Space in Simple Hindi",
+    (ROOT / "index.html").write_text(page("Gyaanoxa | ज्ञान की असली कहानियाँ | History, Science & Space in Hindi",
                                          "True stories of history, science, space, tech and mysteries in simple Hindi, one question answered in about a minute. New Shorts every day at 1 PM and 7 PM IST on YouTube, Instagram and Facebook.",
                                          "/", SITE + "/assets/og.jpg", body, ld, index, COUNT_JS + NEXT_JS + HN_JS), encoding="utf-8", newline=chr(10))
     return []
