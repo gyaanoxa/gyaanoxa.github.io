@@ -7,7 +7,7 @@
   "Ek6L6iGcaAg",
   "dwZHcxnd15Y"
  ],
- "featured": "-P0QL2Vdu6g",
+ "featured": "",
  "series_count": 3,
  "upcoming": [
   {
@@ -123,20 +123,6 @@
    "title": "मंत्रियों पर भी जासूस?"
   },
   {
-   "at": "2026-12-02T13:00:00+05:30",
-   "kind": "Special day",
-   "label": "Rajendra Prasad Jayanti",
-   "title": "3 साल जेल, फिर पहले राष्ट्रपति",
-   "article": "rajendra-prasad-3"
-  },
-  {
-   "at": "2026-12-02T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Chanakya",
-   "title": "चाणक्य को ज़िंदा किसने जलाया?",
-   "article": "chanakya-story"
-  },
-  {
    "at": "2026-12-03T13:00:00+05:30",
    "kind": "Special day",
    "label": "Navy Day",
@@ -145,10 +131,10 @@
   },
   {
    "at": "2026-12-03T19:00:00+05:30",
-   "kind": "Special day",
-   "label": "Rajendra Prasad Jayanti",
-   "title": "बहन का शव घर पर था, और वो परेड में गए",
-   "article": "rajendra-prasad-4"
+   "kind": "Short",
+   "label": "Chanakya",
+   "title": "चाणक्य को ज़िंदा किसने जलाया?",
+   "article": "chanakya-story"
   },
   {
    "at": "2026-12-04T13:00:00+05:30",
@@ -174,9 +160,9 @@
   {
    "at": "2026-12-05T19:00:00+05:30",
    "kind": "Short",
-   "label": "Ashoka Edict",
-   "title": "1963 में कंधार से मिला अशोक का संदेश",
-   "article": "ashoka-greek-edict"
+   "label": "Maurya End",
+   "title": "सेना की परेड में सम्राट का कत्ल",
+   "article": "maurya-end"
   },
   {
    "at": "2026-12-06T13:00:00+05:30",
@@ -188,16 +174,16 @@
   {
    "at": "2026-12-06T19:00:00+05:30",
    "kind": "Short",
-   "label": "Maurya End",
-   "title": "सेना की परेड में सम्राट का कत्ल",
-   "article": "maurya-end"
+   "label": "Rajendra Prasad",
+   "title": "बहन का शव घर पर था, और वो परेड में गए",
+   "article": "rajendra-prasad-4"
   },
   {
-   "at": "2026-12-07T13:00:00+05:30",
-   "kind": "Special day",
-   "label": "Khudiram Bose",
-   "title": "18 में फांसी, फिर भी मुस्कान",
-   "article": "khudiram-bose-jayanti"
+   "at": "2026-12-07T19:00:00+05:30",
+   "kind": "Short",
+   "label": "Ashoka Edict",
+   "title": "1963 में कंधार से मिला अशोक का संदेश",
+   "article": "ashoka-greek-edict"
   }
  ]
 }
