@@ -50,6 +50,13 @@
    "kind": "short"
   },
   {
+   "year": -305,
+   "label": "305 से 303 ईसा पूर्व",
+   "title": "सेल्यूकस ने सिंधु पार की, बदले में चंद्रगुप्त को मिले 500 हाथी",
+   "en": "Seleucus crosses the Indus; Chandragupta gives him 500 war elephants",
+   "link": "article:seleucus-story"
+  },
+  {
    "year": -297,
    "label": "c. 297 BCE",
    "title": "बिंदुसार दूसरा मौर्य सम्राट बना",
@@ -70,6 +77,13 @@
    "en": "The Kalinga War and Rock Edict 13",
    "link": "7EpfoUi1pk8",
    "kind": "video"
+  },
+  {
+   "year": -185,
+   "label": "185 ईसा पूर्व",
+   "title": "पुष्यमित्र शुंग ने बृहद्रथ को मारा, मौर्य साम्राज्य खत्म",
+   "en": "Pushyamitra Shunga kills Brihadratha and the Maurya Empire ends",
+   "link": "article:maurya-end"
   },
   {
    "year": 1526,
@@ -96,6 +110,13 @@
    "kind": "short"
   },
   {
+   "year": 1750,
+   "label": "1750",
+   "title": "राजा मार्तंड वर्मा ने त्रावणकोर भगवान पद्मनाभ को सौंप दिया",
+   "en": "Marthanda Varma dedicates Travancore to Lord Padmanabha",
+   "link": "article:padmanabhaswamy"
+  },
+  {
    "year": 1813,
    "label": "1813",
    "title": "महाराजा रणजीत सिंह के हाथ आया कोहिनूर",
@@ -119,6 +140,27 @@
    "link": "/birsa-munda"
   },
   {
+   "year": 1878,
+   "label": "1878",
+   "title": "टंट्या भील गिरफ्तार हुए और तीन दिन में खंडवा जेल से भाग निकले",
+   "en": "Tantia Bhil is arrested and escapes Khandwa jail in three days",
+   "link": "article:tantia-bhil"
+  },
+  {
+   "year": 1884,
+   "label": "3 दिसंबर 1884",
+   "title": "राजेंद्र प्रसाद का जन्म",
+   "en": "Rajendra Prasad is born",
+   "link": "article:rajendra-prasad-story"
+  },
+  {
+   "year": 1889,
+   "label": "4 दिसंबर 1889",
+   "title": "तांतिया भील को जबलपुर में फाँसी",
+   "en": "Tantia Bhil is hanged at Jabalpur",
+   "link": "article:tantia-bhil"
+  },
+  {
    "year": 1900,
    "label": "9 जून 1900",
    "title": "जेल में धरती आबा बिरसा की मौत",
@@ -126,49 +168,11 @@
    "link": "/birsa-munda"
   },
   {
-   "year": 1947,
-   "label": "1947",
-   "title": "सरदार पटेल ने ~565 रियासतों को भारत से जोड़ा",
-   "en": "Sardar Patel unites the princely states",
-   "link": "VCwjh0d5IpQ",
-   "kind": "short"
-  },
-  {
-   "year": 1966,
-   "label": "1966",
-   "title": "होमी भाभा की मौत, हादसा या साज़िश?",
-   "en": "The death of Homi J. Bhabha",
-   "link": "FHPSLQK89Tk",
-   "kind": "short"
-  },
-  {
-   "year": 2008,
-   "label": "26 नवंबर 2008",
-   "title": "26/11: साठ घंटे, दस हमलावर",
-   "en": "The 26/11 Mumbai attacks",
-   "link": "Ehulk7UJeto",
-   "kind": "short"
-  },
-  {
-   "year": -305,
-   "label": "305 से 303 ईसा पूर्व",
-   "title": "सेल्यूकस ने सिंधु पार की, बदले में चंद्रगुप्त को मिले 500 हाथी",
-   "en": "Seleucus crosses the Indus; Chandragupta gives him 500 war elephants",
-   "link": "article:seleucus-story"
-  },
-  {
-   "year": -185,
-   "label": "185 ईसा पूर्व",
-   "title": "पुष्यमित्र शुंग ने बृहद्रथ को मारा, मौर्य साम्राज्य खत्म",
-   "en": "Pushyamitra Shunga kills Brihadratha and the Maurya Empire ends",
-   "link": "article:maurya-end"
-  },
-  {
-   "year": 1878,
-   "label": "1878",
-   "title": "टंट्या भील गिरफ्तार हुए और तीन दिन में खंडवा जेल से भाग निकले",
-   "en": "Tantia Bhil is arrested and escapes Khandwa jail in three days",
-   "link": "article:tantia-bhil"
+   "year": 1908,
+   "label": "11 अगस्त 1908",
+   "title": "18 साल के खुदीराम बोस को फाँसी",
+   "en": "Khudiram Bose is hanged at 18",
+   "link": "article:khudiram-bose-jayanti"
   },
   {
    "year": 1927,
@@ -183,6 +187,14 @@
    "title": "राजेंद्र प्रसाद तीन साल की क़ैद के बाद रिहा हुए",
    "en": "Rajendra Prasad is released after about three years in jail",
    "link": "article:rajendra-prasad-3"
+  },
+  {
+   "year": 1947,
+   "label": "1947",
+   "title": "सरदार पटेल ने ~565 रियासतों को भारत से जोड़ा",
+   "en": "Sardar Patel unites the princely states",
+   "link": "VCwjh0d5IpQ",
+   "kind": "short"
   },
   {
    "year": 1949,
@@ -206,6 +218,14 @@
    "link": "article:ashoka-greek-edict"
   },
   {
+   "year": 1966,
+   "label": "1966",
+   "title": "होमी भाभा की मौत, हादसा या साज़िश?",
+   "en": "The death of Homi J. Bhabha",
+   "link": "FHPSLQK89Tk",
+   "kind": "short"
+  },
+  {
    "year": 1971,
    "label": "4 दिसंबर 1971",
    "title": "ऑपरेशन ट्राइडेंट: मिसाइल नौकाओं का कराची पर हमला",
@@ -218,6 +238,21 @@
    "title": "भोपाल में यूनियन कार्बाइड से करीब 30 टन गैस निकली",
    "en": "About 30 tonnes of gas leak from the Union Carbide plant in Bhopal",
    "link": "article:bhopal-gas-tragedy"
+  },
+  {
+   "year": 2008,
+   "label": "26 नवंबर 2008",
+   "title": "26/11: साठ घंटे, दस हमलावर",
+   "en": "The 26/11 Mumbai attacks",
+   "link": "Ehulk7UJeto",
+   "kind": "short"
+  },
+  {
+   "year": 2011,
+   "label": "2011",
+   "title": "सुप्रीम कोर्ट के आदेश पर पद्मनाभस्वामी के तहखाने खुले",
+   "en": "The Supreme Court orders the Padmanabhaswamy vaults opened",
+   "link": "article:padmanabhaswamy"
   }
  ],
  "festivals": [
