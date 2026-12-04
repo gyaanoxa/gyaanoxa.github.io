@@ -237,17 +237,17 @@
   {
    "at": "2026-12-15T13:00:00+05:30",
    "kind": "Special day",
-   "label": "Vijay Diwas",
-   "title": "विजय दिवस, 1971 की जीत",
-   "article": "none",
+   "label": "Vijay Diwas, the 1971 surrender",
+   "title": "पाकिस्तानी सरेंडर 1971: 93,000 लोग, फिर जश्न",
+   "article": "bangladesh-1971",
    "festival": true
   },
   {
    "at": "2026-12-15T19:00:00+05:30",
    "kind": "Short",
    "label": "Battle of Longewala",
-   "title": "लोंगेवाला की लड़ाई",
-   "article": "none"
+   "title": "लोंगेवाला: 120 जवान, फिर 36 टैंक तबाह",
+   "article": "longewala"
   },
   {
    "at": "2026-12-16T19:00:00+05:30",
@@ -260,15 +260,15 @@
    "at": "2026-12-17T19:00:00+05:30",
    "kind": "Short",
    "label": "Sam Manekshaw",
-   "title": "सैम मानेकशॉ",
-   "article": "none"
+   "title": "सैम मानेकशॉ: 12 टैंक, फिर 12 दिन में जीत",
+   "article": "sam-manekshaw"
   },
   {
    "at": "2026-12-18T19:00:00+05:30",
    "kind": "Short",
    "label": "Aryabhata",
-   "title": "आर्यभट",
-   "article": "none"
+   "title": "आर्यभट: धरती घूमती है, फिर ग्रहण का सच",
+   "article": "aryabhata-story"
   },
   {
    "at": "2026-12-19T19:00:00+05:30",
@@ -281,8 +281,8 @@
    "at": "2026-12-20T19:00:00+05:30",
    "kind": "Short",
    "label": "Nalanda",
-   "title": "नालंदा",
-   "article": "none"
+   "title": "नालंदा: 657 ग्रंथ, फिर आग में उजड़ा",
+   "article": "nalanda"
   },
   {
    "at": "2026-12-21T13:00:00+05:30",
@@ -296,22 +296,22 @@
    "at": "2026-12-21T19:00:00+05:30",
    "kind": "Short",
    "label": "Ramanujan",
-   "title": "रामानुजन और 1729",
+   "title": "रामानुजन: कॉलेज में फेल, फिर रॉयल सोसाइटी",
    "article": "none"
   },
   {
    "at": "2026-12-22T19:00:00+05:30",
    "kind": "Short",
    "label": "Porus and Alexander",
-   "title": "पोरस और सिकंदर",
-   "article": "none"
+   "title": "पोरस: 1 तूफ़ानी रात, फिर राजा ही रहे",
+   "article": "porus-story"
   },
   {
    "at": "2026-12-23T19:00:00+05:30",
    "kind": "Science Short",
    "label": "Lonar crater",
-   "title": "लोनार झील",
-   "article": "none"
+   "title": "लोणार झील: 20 लाख टन का पत्थर, फिर हरी झील",
+   "article": "lonar-lake"
   },
   {
    "at": "2026-12-24T13:00:00+05:30",
