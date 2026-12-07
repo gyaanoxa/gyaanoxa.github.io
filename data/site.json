@@ -1,388 +1,388 @@
 {
- "show_views": false,
- "_help": "hide: video ids never shown on the site. featured: the big documentary card (default: the newest video). upcoming: the Coming next cards; past ones drop off by themselves.",
- "hide": [
-  "xyRO3PPT9FM",
-  "Lv1F7E8bwps",
-  "Ek6L6iGcaAg",
-  "dwZHcxnd15Y"
- ],
- "featured": "",
- "series_count": 3,
- "upcoming": [
-  {
-   "at": "2026-11-06T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Diwali · Part 3",
-   "title": "छोटी दिवाली: 16,000 कैदी राजकुमारियाँ?"
-  },
-  {
-   "at": "2026-11-07T18:00:00+05:30",
-   "kind": "Full video",
-   "label": "Diwali",
-   "title": "धनतेरस से भाई दूज तक: दिवाली के 5 दिन की कथा"
-  },
-  {
-   "at": "2026-11-07T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Diwali · Part 4",
-   "title": "दिवाली की रात, 3 धर्मों की 3 कहानियाँ"
-  },
-  {
-   "at": "2026-11-08T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Diwali · Part 5",
-   "title": "गोवर्धन पूजा: 7 दिन छोटी उंगली पर पहाड़?"
-  },
-  {
-   "at": "2026-11-09T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Diwali · Part 6",
-   "title": "भाई दूज का यमराज से क्या रिश्ता?"
-  },
-  {
-   "at": "2026-11-10T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Ajatashatru · Part 1",
-   "title": "पिता को कैद कर मगध की गद्दी?"
-  },
-  {
-   "at": "2026-11-11T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Ajatashatru · Part 2",
-   "title": "एक हाथी और हार के लिए जंग?"
-  },
-  {
-   "at": "2026-11-12T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Ajatashatru · Part 3",
-   "title": "दो ग्रंथ, दो अजातशत्रु"
-  },
-  {
-   "at": "2026-11-13T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Ajatashatru · Part 4",
-   "title": "बुद्ध की शरण में अजातशत्रु"
-  },
-  {
-   "at": "2026-11-14T18:00:00+05:30",
-   "kind": "Full video",
-   "label": "Ajatashatru",
-   "title": "पिता को कैद कर राजा बना... फिर बुद्ध के चरणों में क्यों?"
-  },
-  {
-   "at": "2026-11-14T19:00:00+05:30",
-   "kind": "Special day",
-   "label": "Birsa Munda Jayanti",
-   "title": "धरती आबा बिरसा मुंडा",
-   "festival": true
-  },
-  {
-   "at": "2026-11-15T19:00:00+05:30",
-   "kind": "Festival",
-   "label": "Chhath Puja",
-   "title": "छठ पूजा की कहानी",
-   "festival": true
-  },
-  {
-   "at": "2026-11-18T19:00:00+05:30",
-   "kind": "Special day",
-   "label": "Rani Lakshmibai Jayanti",
-   "title": "झांसी की रानी",
-   "festival": true
-  },
-  {
-   "at": "2026-11-23T19:00:00+05:30",
-   "kind": "Special day",
-   "label": "Guru Nanak Jayanti",
-   "title": "गुरु नानक और बाबर",
-   "festival": true
-  },
-  {
-   "at": "2026-11-27T18:00:00+05:30",
-   "kind": "Full video",
-   "label": "Dharti Aaba Birsa Munda",
-   "title": "जेल में मरे बिरसा, फिर भी जीते कैसे?"
-  },
-  {
-   "at": "2026-11-28T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Ashoka and Radhagupta",
-   "title": "गद्दी की जंग, अशोक की जीत?"
-  },
-  {
-   "at": "2026-11-29T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Bindusara and Ashoka",
-   "title": "पिता ने अशोक को वारिस क्यों नहीं बनाया?"
-  },
-  {
-   "at": "2026-11-30T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Maurya Spy Network",
-   "title": "मंत्रियों पर भी जासूस?"
-  },
-  {
-   "at": "2026-12-03T13:00:00+05:30",
-   "kind": "Special day",
-   "label": "Navy Day",
-   "title": "3 छोटी नावें, कराची में आग",
-   "article": "navy-day-history"
-  },
-  {
-   "at": "2026-12-03T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Chanakya",
-   "title": "चाणक्य को ज़िंदा किसने जलाया?",
-   "article": "chanakya-story"
-  },
-  {
-   "at": "2026-12-04T13:00:00+05:30",
-   "kind": "Short",
-   "label": "Tantia Bhil",
-   "title": "तांतिया भील बलिदान दिवस: 3 दिन में जेल तोड़ी",
-   "article": "tantia-bhil"
-  },
-  {
-   "at": "2026-12-04T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Padmanabhaswamy",
-   "title": "तहखाने में सोने के विष्णु, Vault B बंद",
-   "article": "padmanabhaswamy"
-  },
-  {
-   "at": "2026-12-05T13:00:00+05:30",
-   "kind": "Short",
-   "label": "Ambedkar and the Mahad Satyagraha",
-   "title": "108 मटके डालकर तालाब शुद्ध क्यों किया?",
-   "article": "mahad"
-  },
-  {
-   "at": "2026-12-05T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Maurya End",
-   "title": "सेना की परेड में सम्राट का कत्ल",
-   "article": "maurya-end"
-  },
-  {
-   "at": "2026-12-06T13:00:00+05:30",
-   "kind": "Special day",
-   "label": "Armed Forces Flag Day",
-   "title": "सैनिकों के नाम एक दिन",
-   "article": "flag-day-fund"
-  },
-  {
-   "at": "2026-12-06T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Rajendra Prasad",
-   "title": "बहन का शव घर पर था, और वो परेड में गए",
-   "article": "rajendra-prasad-4"
-  },
-  {
-   "at": "2026-12-07T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Ashoka Edict",
-   "title": "1963 में कंधार से मिला अशोक का संदेश",
-   "article": "ashoka-greek-edict"
-  },
-  {
-   "at": "2026-12-08T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Rani Lakshmibai",
-   "title": "झाँसी घेराबंदी: 5000 मौतें, फिर रानी निकलीं",
-   "article": "rani-lakshmibai-2"
-  },
-  {
-   "at": "2026-12-09T19:00:00+05:30",
-   "kind": "Science Short",
-   "label": "Delhi Iron Pillar",
-   "title": "दिल्ली का लौह स्तंभ: 1600 साल, फिर तोप का वार",
-   "article": "iron-pillar"
-  },
-  {
-   "at": "2026-12-10T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Mangal Pandey",
-   "title": "मंगल पांडे: बैरकपुर में गोली, फिर फांसी",
-   "article": "mangal-pandey"
-  },
-  {
-   "at": "2026-12-11T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Kunwar Singh",
-   "title": "कुँवर सिंह: 80 की उम्र, फिर खुद काटा हाथ",
-   "article": "kunwar-singh"
-  },
-  {
-   "at": "2026-12-12T19:00:00+05:30",
-   "kind": "Science Short",
-   "label": "ISRO's first rocket",
-   "title": "थुम्बा: स्कूल में जुड़े रॉकेट, फिर साराभाई नाम",
-   "article": "isro-history"
-  },
-  {
-   "at": "2026-12-13T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Begum Hazrat Mahal",
-   "title": "बेगम हज़रत महल: बेची गईं, फिर अवध की बेगम",
-   "article": "hazrat-mahal"
-  },
-  {
-   "at": "2026-12-14T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Nirmal Jit Singh Sekhon",
-   "title": "निर्मल जीत सिंह सेखों: 6 जेट, फिर अकेली जंग",
-   "article": "sekhon"
-  },
-  {
-   "at": "2026-12-15T13:00:00+05:30",
-   "kind": "Special day",
-   "label": "Vijay Diwas, the 1971 surrender",
-   "title": "पाकिस्तानी सरेंडर 1971: 93,000 लोग, फिर जश्न",
-   "article": "bangladesh-1971",
-   "festival": true
-  },
-  {
-   "at": "2026-12-15T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Battle of Longewala",
-   "title": "लोंगेवाला: 120 जवान, फिर 36 टैंक तबाह",
-   "article": "longewala"
-  },
-  {
-   "at": "2026-12-16T19:00:00+05:30",
-   "kind": "Science Short",
-   "label": "Point Nemo",
-   "title": "पॉइंट नीमो: 2688 किमी तक ज़मीन नहीं, फिर अंतरिक्ष",
-   "article": "point-nemo"
-  },
-  {
-   "at": "2026-12-17T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Sam Manekshaw",
-   "title": "सैम मानेकशॉ: 12 टैंक, फिर 12 दिन में जीत",
-   "article": "sam-manekshaw"
-  },
-  {
-   "at": "2026-12-18T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Aryabhata",
-   "title": "आर्यभट: धरती घूमती है, फिर ग्रहण का सच",
-   "article": "aryabhata-story"
-  },
-  {
-   "at": "2026-12-19T19:00:00+05:30",
-   "kind": "Science Short",
-   "label": "The Wow! signal",
-   "title": "वाओ सिग्नल: 72 सेकंड, फिर कभी नहीं लौटा",
-   "article": "wow-signal"
-  },
-  {
-   "at": "2026-12-20T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Nalanda",
-   "title": "नालंदा: 657 ग्रंथ, फिर आग में उजड़ा",
-   "article": "nalanda"
-  },
-  {
-   "at": "2026-12-21T13:00:00+05:30",
-   "kind": "Special day",
-   "label": "National Mathematics Day",
-   "title": "राष्ट्रीय गणित दिवस",
-   "article": "none",
-   "festival": true
-  },
-  {
-   "at": "2026-12-21T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Ramanujan",
-   "title": "रामानुजन: कॉलेज में फेल, फिर रॉयल सोसाइटी",
-   "article": "none"
-  },
-  {
-   "at": "2026-12-22T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Porus and Alexander",
-   "title": "पोरस: 1 तूफ़ानी रात, फिर राजा ही रहे",
-   "article": "porus-story"
-  },
-  {
-   "at": "2026-12-23T19:00:00+05:30",
-   "kind": "Science Short",
-   "label": "Lonar crater",
-   "title": "लोणार झील: 20 लाख टन का पत्थर, फिर हरी झील",
-   "article": "lonar-lake"
-  },
-  {
-   "at": "2026-12-24T13:00:00+05:30",
-   "kind": "Special day",
-   "label": "Veer Bal Diwas",
-   "title": "वीर बाल दिवस",
-   "article": "none",
-   "festival": true
-  },
-  {
-   "at": "2026-12-24T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Sahibzade · Part 1",
-   "title": "साहिबज़ादे, भाग 1",
-   "article": "none"
-  },
-  {
-   "at": "2026-12-25T13:00:00+05:30",
-   "kind": "Short",
-   "label": "Mata Gujri",
-   "title": "माता गुजरी",
-   "article": "none"
-  },
-  {
-   "at": "2026-12-25T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Sahibzade · Part 2",
-   "title": "साहिबज़ादे और ठंडा बुर्ज",
-   "article": "none"
-  },
-  {
-   "at": "2026-12-26T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Banda Singh Bahadur",
-   "title": "बंदा सिंह बहादुर",
-   "article": "none"
-  },
-  {
-   "at": "2026-12-27T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Guru Gobind Singh",
-   "title": "गुरु गोबिंद सिंह",
-   "article": "none"
-  },
-  {
-   "at": "2026-12-28T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Prithviraj Chauhan",
-   "title": "पृथ्वीराज चौहान",
-   "article": "none"
-  },
-  {
-   "at": "2026-12-29T19:00:00+05:30",
-   "kind": "Short",
-   "label": "Razia Sultan",
-   "title": "रज़िया सुल्तान",
-   "article": "none"
-  },
-  {
-   "at": "2026-12-30T19:00:00+05:30",
-   "kind": "Science Short",
-   "label": "Stanislav Petrov",
-   "title": "स्टैनिस्लाव पेत्रोव और 1983 की रात",
-   "article": "none"
-  },
-  {
-   "at": "2026-12-31T19:00:00+05:30",
-   "kind": "Short",
-   "label": "East India Company",
-   "title": "ईस्ट इंडिया कंपनी, 31 दिसंबर 1600",
-   "article": "none"
-  }
- ]
+  "show_views": false,
+  "_help": "hide: video ids never shown on the site. featured: the big documentary card (default: the newest video). upcoming: the Coming next cards; past ones drop off by themselves.",
+  "hide": [
+    "xyRO3PPT9FM",
+    "Lv1F7E8bwps",
+    "Ek6L6iGcaAg",
+    "dwZHcxnd15Y"
+  ],
+  "featured": "",
+  "series_count": 3,
+  "upcoming": [
+    {
+      "at": "2026-11-06T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Diwali · Part 3",
+      "title": "छोटी दिवाली: 16,000 कैदी राजकुमारियाँ?"
+    },
+    {
+      "at": "2026-11-07T18:00:00+05:30",
+      "kind": "Full video",
+      "label": "Diwali",
+      "title": "धनतेरस से भाई दूज तक: दिवाली के 5 दिन की कथा"
+    },
+    {
+      "at": "2026-11-07T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Diwali · Part 4",
+      "title": "दिवाली की रात, 3 धर्मों की 3 कहानियाँ"
+    },
+    {
+      "at": "2026-11-08T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Diwali · Part 5",
+      "title": "गोवर्धन पूजा: 7 दिन छोटी उंगली पर पहाड़?"
+    },
+    {
+      "at": "2026-11-09T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Diwali · Part 6",
+      "title": "भाई दूज का यमराज से क्या रिश्ता?"
+    },
+    {
+      "at": "2026-11-10T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Ajatashatru · Part 1",
+      "title": "पिता को कैद कर मगध की गद्दी?"
+    },
+    {
+      "at": "2026-11-11T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Ajatashatru · Part 2",
+      "title": "एक हाथी और हार के लिए जंग?"
+    },
+    {
+      "at": "2026-11-12T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Ajatashatru · Part 3",
+      "title": "दो ग्रंथ, दो अजातशत्रु"
+    },
+    {
+      "at": "2026-11-13T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Ajatashatru · Part 4",
+      "title": "बुद्ध की शरण में अजातशत्रु"
+    },
+    {
+      "at": "2026-11-14T18:00:00+05:30",
+      "kind": "Full video",
+      "label": "Ajatashatru",
+      "title": "पिता को कैद कर राजा बना... फिर बुद्ध के चरणों में क्यों?"
+    },
+    {
+      "at": "2026-11-14T19:00:00+05:30",
+      "kind": "Special day",
+      "label": "Birsa Munda Jayanti",
+      "title": "धरती आबा बिरसा मुंडा",
+      "festival": true
+    },
+    {
+      "at": "2026-11-15T19:00:00+05:30",
+      "kind": "Festival",
+      "label": "Chhath Puja",
+      "title": "छठ पूजा की कहानी",
+      "festival": true
+    },
+    {
+      "at": "2026-11-18T19:00:00+05:30",
+      "kind": "Special day",
+      "label": "Rani Lakshmibai Jayanti",
+      "title": "झांसी की रानी",
+      "festival": true
+    },
+    {
+      "at": "2026-11-23T19:00:00+05:30",
+      "kind": "Special day",
+      "label": "Guru Nanak Jayanti",
+      "title": "गुरु नानक और बाबर",
+      "festival": true
+    },
+    {
+      "at": "2026-11-27T18:00:00+05:30",
+      "kind": "Full video",
+      "label": "Dharti Aaba Birsa Munda",
+      "title": "जेल में मरे बिरसा, फिर भी जीते कैसे?"
+    },
+    {
+      "at": "2026-11-28T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Ashoka and Radhagupta",
+      "title": "गद्दी की जंग, अशोक की जीत?"
+    },
+    {
+      "at": "2026-11-29T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Bindusara and Ashoka",
+      "title": "पिता ने अशोक को वारिस क्यों नहीं बनाया?"
+    },
+    {
+      "at": "2026-11-30T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Maurya Spy Network",
+      "title": "मंत्रियों पर भी जासूस?"
+    },
+    {
+      "at": "2026-12-03T13:00:00+05:30",
+      "kind": "Special day",
+      "label": "Navy Day",
+      "title": "3 छोटी नावें, कराची में आग",
+      "article": "navy-day-history"
+    },
+    {
+      "at": "2026-12-03T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Chanakya",
+      "title": "चाणक्य को ज़िंदा किसने जलाया?",
+      "article": "chanakya-story"
+    },
+    {
+      "at": "2026-12-04T13:00:00+05:30",
+      "kind": "Short",
+      "label": "Tantia Bhil",
+      "title": "तांतिया भील बलिदान दिवस: 3 दिन में जेल तोड़ी",
+      "article": "tantia-bhil"
+    },
+    {
+      "at": "2026-12-04T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Padmanabhaswamy",
+      "title": "तहखाने में सोने के विष्णु, Vault B बंद",
+      "article": "padmanabhaswamy"
+    },
+    {
+      "at": "2026-12-05T13:00:00+05:30",
+      "kind": "Short",
+      "label": "Ambedkar and the Mahad Satyagraha",
+      "title": "108 मटके डालकर तालाब शुद्ध क्यों किया?",
+      "article": "mahad"
+    },
+    {
+      "at": "2026-12-05T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Maurya End",
+      "title": "सेना की परेड में सम्राट का कत्ल",
+      "article": "maurya-end"
+    },
+    {
+      "at": "2026-12-06T13:00:00+05:30",
+      "kind": "Special day",
+      "label": "Armed Forces Flag Day",
+      "title": "सैनिकों के नाम एक दिन",
+      "article": "flag-day-fund"
+    },
+    {
+      "at": "2026-12-06T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Rajendra Prasad",
+      "title": "बहन का शव घर पर था, और वो परेड में गए",
+      "article": "rajendra-prasad-4"
+    },
+    {
+      "at": "2026-12-07T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Ashoka Edict",
+      "title": "1963 में कंधार से मिला अशोक का संदेश",
+      "article": "ashoka-greek-edict"
+    },
+    {
+      "at": "2026-12-08T20:00:00+05:30",
+      "kind": "Science Short",
+      "label": "ISRO's first rocket",
+      "title": "थुम्बा: स्कूल में जुड़े रॉकेट, फिर साराभाई नाम",
+      "article": "isro-history"
+    },
+    {
+      "at": "2026-12-09T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Mangal Pandey",
+      "title": "मंगल पांडे: बैरकपुर में गोली, फिर फांसी",
+      "article": "mangal-pandey"
+    },
+    {
+      "at": "2026-12-10T20:00:00+05:30",
+      "kind": "Short",
+      "label": "Begum Hazrat Mahal",
+      "title": "बेगम हज़रत महल: बेची गईं, फिर अवध की बेगम",
+      "article": "hazrat-mahal"
+    },
+    {
+      "at": "2026-12-11T19:00:00+05:30",
+      "kind": "Science Short",
+      "label": "Delhi Iron Pillar",
+      "title": "दिल्ली का लौह स्तंभ: 1600 साल, फिर तोप का वार",
+      "article": "iron-pillar"
+    },
+    {
+      "at": "2026-12-12T20:00:00+05:30",
+      "kind": "Short",
+      "label": "Kunwar Singh",
+      "title": "कुँवर सिंह: 80 की उम्र, फिर खुद काटा हाथ",
+      "article": "kunwar-singh"
+    },
+    {
+      "at": "2026-12-13T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Rani Lakshmibai",
+      "title": "झाँसी घेराबंदी: 5000 मौतें, फिर रानी निकलीं",
+      "article": "rani-lakshmibai-2"
+    },
+    {
+      "at": "2026-12-14T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Nirmal Jit Singh Sekhon",
+      "title": "निर्मल जीत सिंह सेखों: 6 जेट, फिर अकेली जंग",
+      "article": "sekhon"
+    },
+    {
+      "at": "2026-12-15T13:00:00+05:30",
+      "kind": "Special day",
+      "label": "Vijay Diwas, the 1971 surrender",
+      "title": "पाकिस्तानी सरेंडर 1971: 93,000 लोग, फिर जश्न",
+      "article": "bangladesh-1971",
+      "festival": true
+    },
+    {
+      "at": "2026-12-15T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Battle of Longewala",
+      "title": "लोंगेवाला: 120 जवान, फिर 36 टैंक तबाह",
+      "article": "longewala"
+    },
+    {
+      "at": "2026-12-16T19:00:00+05:30",
+      "kind": "Science Short",
+      "label": "Point Nemo",
+      "title": "पॉइंट नीमो: 2688 किमी तक ज़मीन नहीं, फिर अंतरिक्ष",
+      "article": "point-nemo"
+    },
+    {
+      "at": "2026-12-17T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Sam Manekshaw",
+      "title": "सैम मानेकशॉ: 12 टैंक, फिर 12 दिन में जीत",
+      "article": "sam-manekshaw"
+    },
+    {
+      "at": "2026-12-18T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Aryabhata",
+      "title": "आर्यभट: धरती घूमती है, फिर ग्रहण का सच",
+      "article": "aryabhata-story"
+    },
+    {
+      "at": "2026-12-19T19:00:00+05:30",
+      "kind": "Science Short",
+      "label": "The Wow! signal",
+      "title": "वाओ सिग्नल: 72 सेकंड, फिर कभी नहीं लौटा",
+      "article": "wow-signal"
+    },
+    {
+      "at": "2026-12-20T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Nalanda",
+      "title": "नालंदा: 657 ग्रंथ, फिर आग में उजड़ा",
+      "article": "nalanda"
+    },
+    {
+      "at": "2026-12-21T13:00:00+05:30",
+      "kind": "Special day",
+      "label": "National Mathematics Day",
+      "title": "राष्ट्रीय गणित दिवस",
+      "article": "none",
+      "festival": true
+    },
+    {
+      "at": "2026-12-21T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Ramanujan",
+      "title": "रामानुजन: कॉलेज में फेल, फिर रॉयल सोसाइटी",
+      "article": "none"
+    },
+    {
+      "at": "2026-12-22T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Porus and Alexander",
+      "title": "पोरस: 1 तूफ़ानी रात, फिर राजा ही रहे",
+      "article": "porus-story"
+    },
+    {
+      "at": "2026-12-23T19:00:00+05:30",
+      "kind": "Science Short",
+      "label": "Lonar crater",
+      "title": "लोणार झील: 20 लाख टन का पत्थर, फिर हरी झील",
+      "article": "lonar-lake"
+    },
+    {
+      "at": "2026-12-24T13:00:00+05:30",
+      "kind": "Special day",
+      "label": "Veer Bal Diwas",
+      "title": "वीर बाल दिवस",
+      "article": "none",
+      "festival": true
+    },
+    {
+      "at": "2026-12-24T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Sahibzade · Part 1",
+      "title": "साहिबज़ादे, भाग 1",
+      "article": "none"
+    },
+    {
+      "at": "2026-12-25T13:00:00+05:30",
+      "kind": "Short",
+      "label": "Mata Gujri",
+      "title": "माता गुजरी",
+      "article": "none"
+    },
+    {
+      "at": "2026-12-25T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Sahibzade · Part 2",
+      "title": "साहिबज़ादे और ठंडा बुर्ज",
+      "article": "none"
+    },
+    {
+      "at": "2026-12-26T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Banda Singh Bahadur",
+      "title": "बंदा सिंह बहादुर",
+      "article": "none"
+    },
+    {
+      "at": "2026-12-27T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Guru Gobind Singh",
+      "title": "गुरु गोबिंद सिंह",
+      "article": "none"
+    },
+    {
+      "at": "2026-12-28T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Prithviraj Chauhan",
+      "title": "पृथ्वीराज चौहान",
+      "article": "none"
+    },
+    {
+      "at": "2026-12-29T19:00:00+05:30",
+      "kind": "Short",
+      "label": "Razia Sultan",
+      "title": "रज़िया सुल्तान",
+      "article": "none"
+    },
+    {
+      "at": "2026-12-30T19:00:00+05:30",
+      "kind": "Science Short",
+      "label": "Stanislav Petrov",
+      "title": "स्टैनिस्लाव पेत्रोव और 1983 की रात",
+      "article": "none"
+    },
+    {
+      "at": "2026-12-31T19:00:00+05:30",
+      "kind": "Short",
+      "label": "East India Company",
+      "title": "ईस्ट इंडिया कंपनी, 31 दिसंबर 1600",
+      "article": "none"
+    }
+  ]
 }
