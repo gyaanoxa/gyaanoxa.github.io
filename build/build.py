@@ -497,6 +497,8 @@ def main():
     ET.parse(ROOT / "sitemap.xml")                # the sitemap must be valid XML
     import css as _css                              # one trimmed stylesheet (site.min.css) for every page
     _css.apply(_css.build())
+    import analytics                                # Google Analytics 4 with a consent notice, on every real page
+    analytics.apply()
     print(f"ok: {len(longs)} videos, {len(shorts)} shorts, {total} views, feed {len(feed)}, pages {len(urls)}")
 
 
